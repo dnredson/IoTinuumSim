@@ -1,52 +1,42 @@
-# E01 — Agrupamento de funções (Function Fusion)
+# E01 — Agrupamento de funções no gerenciamento de serviços
 
-**Objetivo:** compreender como agrupar funções altera o número de serviços, o overhead e as possibilidades de alocação. Não é necessário implementar um compilador.
+Objetivo: investigar como a granularidade e a estrutura da aplicação interagem com a alocação. Dedicação sugerida: 3–5 horas, ajustável após o teste local. O destino pretendido é o WGRS 2027. Não precisamos provar que o agrupamento é sempre melhor.
 
-Tempo previsto: 2–4 horas. Este é um exercício de treinamento; não use seus resultados no artigo.
+## 1. Prepare o ambiente
 
-**Relação com o WGRS:** o agrupamento define as unidades de gerenciamento de serviços. Seu papel é explicar quando reduzir fronteiras pode diminuir overhead e quando pode limitar a alocação. Não é necessário demonstrar uma melhoria universal; resultados negativos também são informativos.
+Siga o [tutorial comum v2](../../study/README.md), incluindo `python -m study.validate`. Leia a descrição do modelo e o [protocolo](../../study/PROTOCOL.md).
 
-## Passo 1 — Preparação
+## 2. Aprenda os conceitos
 
-Siga o [tutorial de instalação e modelo comum](../../training/README.md). Faça os comandos na raiz do projeto.
+Uma função é uma etapa lógica; um serviço pode reunir várias funções. Agrupar reduz overhead e fronteiras de comunicação, mas aumenta a demanda de memória e pode limitar onde o serviço é executado. Em um DAG com ramificações, não é correto fundir arbitrariamente quaisquer vértices: a dependência precisa ser preservada.
 
-## Passo 2 — Entenda a teoria
+Leia a função `grouping` em `study/model.py`. As estratégias são none (sem fusão), pairs (até duas funções adjacentes de uma cadeia não ramificada) e traffic (até três, se o volume da aresta atingir o limiar). Só contraímos arestas em que o predecessor tem uma única saída e o sucessor uma única entrada. Isso evita eliminar paralelismo entre ramos.
 
-Uma função representa uma etapa lógica. Um serviço pode conter uma ou várias funções. Agrupar duas funções consecutivas reduz fronteiras de serviço; porém aumenta os requisitos de memória e reduz a liberdade de alocação. As dependências originais precisam ser preservadas.
+Desenhe uma cadeia F1→F2→F3→F4→F5 com arestas de 0,10; 0,50; 0,40; 0,05 MB. Indique os grupos com limiares 0,25 e 0,50 MB. Depois desenhe um fork-join com F1→F2, F1→F3, F2→F4, F3→F4. Explique por que essas arestas não são candidatas à fusão nesse algoritmo.
 
-Exemplo: F1 → F2 → F3 → F4. Sem agrupamento temos quatro serviços. Em pares temos [F1,F2] e [F3,F4]. Na estratégia orientada à comunicação, juntamos funções consecutivas se os dados entre elas atingirem um limiar, respeitando no máximo três funções por grupo.
+## 3. Escreva uma hipótese
 
-Leia `training/lab.py`, especificamente a função `fuse`. Identifique a condição que decide quando juntar uma função ao grupo anterior. Neste exercício os serviços ficam fixos no Fog: a redução de fronteiras muda o overhead por serviço, mas não o tráfego entre estágios internos. Assim evitamos confundir agrupamento com alocação. O estudo científico posterior avaliará ambos.
+Você espera que agrupar reduza latência sob alocação fixa no Fog? E quando a alocação é sensível à latência? O efeito será semelhante em cadeias e fork-join? Anote antes de executar.
 
-## Passo 3 — Faça uma previsão
-
-Desenhe no papel uma cadeia com cinco funções e volumes entre elas de 0,10; 0,50; 0,40; 0,05 MB. Escreva como ficaria o agrupamento usando limiar 0,25 MB e limite de três funções. O que acontece quando aumentamos o limiar para 0,50 MB? Qual estratégia você espera que tenha menor latência no Fog? Por quê?
-
-## Passo 4 — Execute a referência
+## 4. Execute a campanha base e a modificação
 
 ```bash
-python -m experiments.E01_fusion.run --threshold 0.25 --out training_outputs/e01/base
+python -m experiments.E01_fusion.study --threshold 0.25 --out study_outputs/e01/base
+python -m experiments.E01_fusion.study --threshold 0.50 --out study_outputs/e01/modified
 ```
 
-O programa gera 20 cadeias base, três variantes por cadeia e três estratégias: 180 linhas em `results.csv`. Abra o CSV e observe `group`, `variant`, `fusion`, `groups`, `services`, `latency_ms` e `traffic_mb_hop`. Cada linha representa uma combinação de cenário e estratégia. Abra também `latency.png` e `services.png`.
+São 81 grupos de aplicações × 3 condições de rede × 2 intervalos de chegada × 3 agrupamentos × 2 políticas = 2.916 avaliações em cada campanha. O grupo identifica o mesmo DAG e a mesma realização de demandas e dados. As políticas são fog_fixed (controle de alocação) e latency (escolha gulosa sensível a latência). Os dois comandos mantêm os mesmos grupos e contextos; só o limiar muda.
 
-## Passo 5 — Modifique um fator
+## 5. Leia os resultados
 
-```bash
-python -m experiments.E01_fusion.run --threshold 0.50 --out training_outputs/e01/modified
-```
+results.csv: group, topology, n, network, interval_ms, fusion, policy, services, mean_ms, p95_ms, traffic_mb_hop, placement (0 Mist, 1 Fog, 2 Cloud). Cada linha é uma avaliação de um cenário e candidato, não seis observações independentes. summary.csv agrupa por fatores. paired_ci.csv compara cada fusão com none, mantendo política e cenário iguais; delta negativo significa menor latência. O intervalo de confiança é um bootstrap exploratório de grupos, não prova definitiva. latency.png e traffic.png mostram médias descritivas; use o CSV para separar topologia e contexto.
 
-Não altere outros parâmetros. Compare as mesmas cadeias e variantes entre as duas execuções. O limiar é dado em MB, não em ms. As estratégias `none` e `pairs` devem permanecer iguais.
+## 6. Interprete e entregue
 
-## Passo 6 — Interprete e entregue
+1. Entregue os dois desenhos e sua hipótese. Explique o que acontece com paralelismo.
+2. Encontre um grupo e contexto em que traffic muda quando o limiar passa de 0,25 para 0,50; compare número de serviços, latência e tráfego. Se não houver em certa topologia, explique por quê.
+3. Compare none, pairs e traffic para o mesmo cenário, com fog_fixed e latency. A alocação muda o efeito do agrupamento?
+4. Consulte paired_ci.csv. Qual o contraste mais interessante por topologia? Por que não podemos tratar as seis requisições como seis grafos independentes?
+5. Identifique uma limitação do modelo e uma extensão para validação científica.
 
-1. Explique a diferença entre função e serviço, usando seu desenho.
-2. Encontre um cenário em que o limiar alterou o agrupamento. Compare número de serviços e latência antes/depois.
-3. Por que o tráfego entre estágios não muda neste experimento? Como um agrupamento poderia afetá-lo se a alocação fosse livre?
-4. Quais limitações impedem generalizar a conclusão para um ambiente real?
-
-Entregue as duas pastas, os desenhos ou uma imagem deles, os gráficos, os comandos e as respostas. Não é necessário escrever uma seção do artigo.
-
-## Próxima etapa
-
-Após a discussão do exercício, a coordenação fornecerá a versão científica validada e as configurações definitivas. O destino pretendido é o WGRS 2027, sujeito à chamada oficial. Não use o prazo de janeiro da trilha principal como prazo deste workshop. Preserve as hipóteses, os resultados e as respostas individuais para a reunião; a redação e integração do artigo ficarão com a coordenação.
+Entregue as duas pastas, comandos, gráficos e suas respostas (5–10 linhas por questão). O [exercício v1](../../training/README.md) continua opcional. Não é necessário escrever o artigo.

@@ -4,7 +4,7 @@ Research prototype for simulation-based evaluation of function grouping and serv
 
 ## Status
 
-Initial planning, training labs and manuscript scaffold. No validated scientific results or established novelty claims yet. The January main-track deadline is no longer the target for this project.
+Exploratory v2 discrete-event pilot, independent student tutorials and manuscript scaffold. The v1 training was functionally checked locally; no confirmatory scientific results or established novelty claims yet. The January main-track deadline is no longer the target for this project.
 
 ## Manuscript
 
@@ -12,14 +12,14 @@ The SBC LaTeX manuscript uses `main.tex` as the root document. Import the reposi
 
 ## Reproducibility
 
-See `PROJECT_STATE.md` for the project status and next steps. Simulation and experiments will be added only after the protocol is defined and validated.
+See `PROJECT_STATE.md` for the project status and next steps. See the [exploratory v2 protocol](study/PROTOCOL.md) for assumptions and the remaining gates before a confirmatory campaign.
 
 ## Laboratório guiado (português)
 
-Material independente de treinamento, separado do protocolo científico. Comece pela [instalação e teoria comum](training/README.md), depois escolha a sua atividade:
+Piloto experimental v2: comece pela [instalação e teoria comum](study/README.md), depois escolha a sua atividade:
 
 - [E01 — Agrupamento de funções](experiments/E01_fusion/README.md)
 - [E02 — Alocação de serviços](experiments/E02_placement/README.md)
 - [E03 — Aprendizado supervisionado](experiments/E03_learning/README.md)
 
-Os exercícios usam um modelo analítico simplificado de cadeias, não o simulador científico SimPy. Nenhum resultado didático é evidência do artigo.
+Os novos exercícios usam um motor de simulação de eventos discretos em Python, com DAGs, filas e seleção de estratégias. O [laboratório analítico v1](training/README.md) permanece disponível como material opcional; não misture seus resultados com os do piloto. O piloto v2 requer execução local e revisão metodológica antes do uso científico confirmatório.

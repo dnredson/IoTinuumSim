@@ -1,16 +1,16 @@
 \section{Experimental Methodology}
 \label{sec:methodology}
 
-The planned evaluation comprises three complementary experiments. E01 isolates the effects of function grouping under controlled placement. E02 compares placement policies across common reference service graphs and infrastructure conditions. E03 evaluates learned selection among grouping and placement combinations using an independently generated scenario dataset.
+The exploratory protocol comprises three complementary experiments. E01 compares grouping under fixed and latency-aware placement, including a controlled change to the communication threshold. E02 compares placement policies across grouping strategies, network factors, arrival intervals, and two infrastructure profiles. E03 compares classification and cost-regression selectors with deterministic alternatives and exhaustive candidate evaluation.
 
-A discrete-event simulation model will be validated against analytically tractable cases before collecting scientific results. Workload, network, and resource parameters will be justified through literature or measurements, and sensitivity to these assumptions will be assessed. The educational analytical chain model in the repository is separate from the scientific simulator and will not provide evidence for the paper.
+The pilot implements discrete-event simulation of linear, branching, and fork-join application graphs, with finite request batches, FIFO CPU and link resources, and static placement. Non-branching chain contraction preserves dependencies. The simulator reports latency and communication volume per scenario. Pilot capacities and workloads are illustrative; their justification, sensitivity, independent model validation, and a frozen confirmatory protocol with new graph groups are required before final evaluation. The earlier educational analytical model is not scientific evidence.
 
-Training, validation, and final test partitions will be separated by application graph or scenario family, with the final test held out during model selection. Evaluation will report end-to-end latency, communication volume, feasibility, deadline violations where defined, and decision cost. For feasible decisions, relative regret is defined with respect to the minimum latency among the feasible candidate strategies:
+Learning uses three group-disjoint development folds for hyperparameter selection and a separate held-out set of application graphs. The latter is evaluated under nominal and shifted infrastructure profiles. Classifiers select depth by validation accuracy; regression selects depth by validation regret. The fixed baseline is selected on development data only. No held-out labels are used for tuning. Selection cost is measured separately on the same host. For feasible decisions, relative regret is
 \begin{equation}
 R(s)=100\frac{L_{\mathrm{selected}}(s)-L_{\mathrm{best}}(s)}{L_{\mathrm{best}}(s)}.
 \end{equation}
-Infeasible selections must be accounted for separately rather than silently discarded. Classification accuracy complements, but does not replace, decision-quality metrics.
+The reference is the best feasible member of the finite candidate set, not a global optimum. Report accuracy, mean and tail regret, feasibility, latency and communication. Paired differences and exploratory confidence intervals use graph-group bootstrap resampling rather than treating requests or contexts as independent replicates. Infeasibility is tracked; all candidates in the current pilot are feasible by construction. Application-specific deadline metrics are deferred until justified.
 
-% TODO: Freeze simulator version, factors, levels, seeds, repetitions and analysis plan.
-% TODO: Define selection-cost measurement, including same-host timing and training cost.
-% TODO: Specify paired comparisons and uncertainty estimates at independent scenario level.
+% TODO: Verify parameter sources, model semantics, related work, and freeze the final protocol.
+% TODO: Confirm a fresh independent graph group range, sensitivity design and reporting policy.
+% TODO: Report actual results and limitations only after executing the final campaign.

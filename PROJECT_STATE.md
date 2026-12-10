@@ -8,10 +8,13 @@ Last updated: 2026-12-10
 - [x] Repository and anonymous SBC manuscript scaffold initialized.
 - [ ] Verify closest related work and delimit the scientific contribution.
 - [ ] Freeze research questions, assumptions, factors, levels, seeds and analysis protocol.
-- [ ] Implement and validate shared discrete-event simulator and reference strategies.
-- [ ] Generate independent reference scenarios and learning dataset.
+- [x] Implement exploratory v2 DES and reference strategies.
+- [ ] Run v2 acceptance checks; independently review and calibrate scientific model.
+- [x] Implement disjoint reference scenario generation and grouped learning evaluation.
+- [ ] Execute and inspect v2 dataset; freeze independent confirmatory groups.
 - [x] Prepare guided E01, E02 and E03 training tutorials.
-- [ ] Verify training scripts locally and complete student pilots.
+- [x] Verify v1 training scripts locally (Windows; six repeatable campaigns).
+- [ ] Complete student pilots and verify v2 locally.
 - [ ] Execute and reproduce final experiments, analyze and write the manuscript.
 
 No experimental results, validated simulator, or established novelty claim exist at this checkpoint.
@@ -54,3 +57,7 @@ The intended submission is WGRS 2027, not the SBRC main track. Provisional manus
 The contribution is an exploratory, reproducible characterization of service-management trade-offs, including whether lightweight learning improves decisions over competitive deterministic alternatives. Existing joint fusion and placement literature must be acknowledged. No claim that machine learning is necessary or better is made in advance. The scientific protocol must compare a context-sensitive deterministic baseline, fixed strategy selected using training data, and exhaustive evaluation of the candidate set; measure decision quality and decision cost separately; validate simulated parameters and assess sensitivity. Training data are not scientific evidence. Any later main-track extension must cite the workshop paper and contribute substantial new scientific results (e.g. new algorithms, dynamic binding, and physical validation); do not submit duplicate contributions.
 
 Repository visibility and anonymous-review requirements must be checked against the WGRS call. The supervisor's local acceptance runner is deliberately not part of the repository or student deliverables. Local acceptance testing does not replace validation of the scientific simulator.
+
+## Exploratory v2 checkpoint — 2026-12-10
+
+The v1 local acceptance report passed its functional and repeatability checks. Its exploratory accuracy/regret discrepancy motivates, but does not confirm, the revised research question. Keep v1 artifacts and actual preliminary results private. The v2 pilot adds a deterministic Python discrete-event engine (not SimPy), DAGs, finite request batches, shared FIFO resources, controlled grouping and placement contrasts, grouped bootstrap intervals, separate development and test graph groups, cost regression, a contextual deterministic baseline, and shifted-infrastructure evaluation. See study/PROTOCOL.md. The title is revised to focus on decision quality beyond accuracy. The v2 code is published but local acceptance and independent scientific review are pending. The illustrative parameters are not calibrated; no final results or novelty claims are made. A fresh group range and frozen protocol are mandatory before confirmatory use. The private acceptance runner is not committed. Deadline metrics are deferred until application-specific deadlines are justified.

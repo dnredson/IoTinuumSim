@@ -1,56 +1,50 @@
-# E03 — Seleção de estratégias com inteligência artificial
+# E03 — IA para gerenciamento de serviços: além da acurácia
 
-**Objetivo:** utilizar aprendizado supervisionado para escolher uma combinação de agrupamento e alocação a partir de informações do cenário.
+Objetivo: entender se acertar a classe da melhor estratégia implica boas decisões operacionais e comparar classificação com regressão de custo. Dedicação sugerida: 4–6 horas. Não exige GPU nem resultados de E01/E02. O destino pretendido é o WGRS 2027.
 
-Tempo previsto: 3–5 horas. Este é um exercício de treinamento, não a avaliação científica final. Não exige GPU, RL, GNN ou código dos demais alunos.
+## 1. Prepare o ambiente
 
-**Relação com o WGRS:** investigaremos quando vale a pena utilizar IA para auxiliar o gerenciamento de serviços. Não é obrigatório que a IA supere as regras; explique também resultados equivalentes ou piores. A comparação final incluirá um seletor determinístico sensível ao contexto e o custo de decisão, além da qualidade; este exercício usa baselines simplificadas.
+Siga o [tutorial comum v2](../../study/README.md), rode `python -m study.validate` e leia o [protocolo](../../study/PROTOCOL.md).
 
-## Passo 1 — Preparação
+## 2. Aprenda a teoria
 
-Siga o [tutorial de instalação e modelo comum](../../training/README.md). O dataset será gerado automaticamente pelo código, sem depender de E01 ou E02.
+Cada cenário combina um DAG, demandas, dados, rede e carga. Avaliamos nove combinações (3 agrupamentos × 3 políticas). O rótulo é a combinação de menor latência média simulada, entre esses candidatos, com desempate alfabético. O melhor dos nove não é um ótimo global.
 
-## Passo 2 — Entenda a teoria
+Classificação: Decision Tree e Random Forest aprendem a prever o rótulo. Regressão: Random Forest aprende a estimar o log da latência de cada candidato e seleciona o menor valor previsto. O log reduz a influência das escalas de latência. Em ambos os casos, as entradas são informações do cenário disponíveis antes da decisão; os custos avaliados são alvos de treinamento e nunca entradas. Leia `fit`, `predict` e `regret` em `experiments/E03_learning/study.py`.
 
-Cada cenário contém uma cadeia de funções, demanda computacional, dados trocados, memória e condição de rede. Existem nove alternativas: três agrupamentos × três políticas de alocação. O código avalia as nove e escolhe a de menor latência como rótulo. Em caso de empate, usa a ordem alfabética. Isso é o melhor candidato do conjunto, não o ótimo global de todos os placements possíveis.
+Acurácia mede a fração de escolhas iguais ao rótulo. Regret = 100 × (latência selecionada − melhor latência) / melhor latência. Exemplo: 110 ms versus 100 ms = 10%. Um erro pequeno e um erro de 500 ms pesam igual na acurácia; não no regret. Faça um exemplo manual com três cenários para mostrar a diferença.
 
-Uma árvore de decisão aprende regras do tipo “se a carga for menor que X, seguir para determinado ramo”. Uma Random Forest combina muitas árvores; o treinamento utiliza exemplos já rotulados. O parâmetro `max_depth` limita a profundidade de cada árvore. Uma árvore pequena pode generalizar melhor, mas também pode ser simples demais para capturar padrões.
+Baselines: fixed é a estratégia única escolhida pelos dados de desenvolvimento; deterministic usa estimativa contextual de caminho crítico e gargalo sem simular todas as requisições; oracle avalia os nove candidatos e é a referência. Não assumimos que IA seja melhor.
 
-Leia `experiments/E03_learning/run.py`: encontre X (entradas), y (rótulos), a chamada `fit` e a chamada `predict`. O modelo recebe sete atributos anteriores à decisão. Ele não recebe as latências das nove alternativas como entradas, porque elas só estariam disponíveis após avaliá-las.
+## 3. Escreva a hipótese
 
-A separação de treino e teste é feita por grupos de cadeias: variantes da mesma cadeia não podem aparecer nos dois conjuntos. As sementes são fixas. O modelo de referência fixo é escolhido apenas usando o treino; uma heurística fixa traffic+latency também é comparada no teste.
+Qual técnica você espera que tenha menor regret? A maior acurácia significa menor regret? O que pode acontecer com a IA quando as capacidades da infraestrutura mudam? Anote antes de rodar.
 
-## Passo 3 — Faça uma previsão
-
-Antes de rodar, escreva o que espera que aconteça ao aumentar a profundidade máxima de 4 para 8. A acurácia de teste necessariamente melhora? Por que um modelo com menor acurácia pode ainda produzir uma latência próxima da melhor alternativa?
-
-## Passo 4 — Execute o treinamento de referência
+## 4. Execute a campanha
 
 ```bash
-python -m experiments.E03_learning.run --depth 4 --out training_outputs/e03/base
+python -m experiments.E03_learning.study --depths 4 8 --timing --out study_outputs/e03/base
 ```
 
-O código gera 120 grupos × 6 variantes = 720 cenários e avalia as nove combinações. O teste usa 30 grupos (180 cenários); o treino usa os outros 90 (540). Confira `model_info.txt` e a coluna `split` de `dataset.csv`. Em `summary.csv` estão os resultados de quatro métodos: tree, forest, fixed e heuristic. Em `predictions.csv` estão as decisões no teste. Abra `tree_rules.txt` e `regret.png`.
+162 grupos × 6 contextos: 108 grupos de desenvolvimento, 54 de teste nominal e os mesmos 54 sob perfil stress (1.296 avaliações de cenário no total, cada uma com nove candidatos). Os três folds internos nunca dividem um grafo entre treino e validação. Escolhemos profundidade por acurácia para classificadores e regret para regressão usando somente validação; depois treinamos com todo o desenvolvimento. Não modifique profundidades após inspecionar o teste. O stress não é usado no treinamento.
 
-Acurácia = fração de previsões exatamente iguais ao rótulo. Regret (%) = 100 × (latência da estratégia recomendada − latência do melhor candidato)/latência do melhor candidato. Exemplo: 110 ms versus 100 ms implica regret de 10%. Menor regret é melhor. Empates podem reduzir a acurácia sem prejudicar a latência.
+## 5. Interprete as saídas
 
-## Passo 5 — Modifique a profundidade
+- splits.csv: verifique a separação de grupos em cada fold.
+- validation.csv: compare profundidades 4 e 8 sem usar teste para escolher.
+- dataset.csv: atributos, rótulo e latência de cada candidato.
+- predictions.csv: decisões de cada método nos dois perfis.
+- summary.csv: acurácia, regret médio/P95/máximo, latência, tráfego, número de grupos e inviabilidade.
+- paired_ci.csv: diferença de regret frente a fixed e deterministic, em pontos percentuais, bootstrap de grupos; negativo favorece a IA. Intervalos exploratórios.
+- decision_cost.csv e training_cost.csv: tempos reais no seu computador, em ms. Compare só no mesmo host. Não são latência da aplicação e não devem ser comparados entre notebooks.
+- tree_rules.txt: regras da árvore; os gráficos *_regret.png resumem os dois testes.
 
-```bash
-python -m experiments.E03_learning.run --depth 8 --out training_outputs/e03/modified
-```
+## 6. Interprete e entregue
 
-Compare `summary.csv` e as regras das árvores. O conjunto de treino e teste deve permanecer o mesmo. Este exercício usa o teste para aprender a interpretar diferenças; no estudo científico, hiperparâmetros deverão ser escolhidos em validação separada, mantendo um teste final intocado.
+1. Mostre seu exemplo manual e hipótese. Explique por que dividir por grupos evita vazamento de dados.
+2. Em validation.csv, compare as duas profundidades; explique a seleção de cada modelo.
+3. Em summary.csv, o ranking por acurácia coincide com o ranking por regret? Compare classificação, regressão e baselines, sem ocultar resultados negativos.
+4. Escolha uma previsão errada e recalcule o regret usando predictions.csv. Interprete uma regra de tree_rules.txt.
+5. Compare nominal e stress, consulte paired_ci.csv e explique o que podemos ou não concluir sobre generalização. Compare o custo de decisão no mesmo host e discuta se compensa usar IA.
 
-## Passo 6 — Interprete e entregue
-
-1. Explique a diferença entre entrada, rótulo, treino e teste; por que separar por grupo?
-2. Compare acurácia e regret médio da árvore e floresta nas duas profundidades. A melhor acurácia sempre coincide com o menor regret?
-3. Escolha uma regra em tree_rules.txt e interprete com suas palavras. Escolha uma previsão incorreta e calcule manualmente o regret.
-4. Compare com a estratégia fixa e a heurística. O modelo realmente melhorou as decisões? Quais limitações impedem afirmar que funcionaria em um sistema real?
-
-Entregue as duas pastas, gráficos, comandos, respostas e a versão do scikit-learn. Não é necessário escrever uma seção do artigo.
-
-## Próxima etapa
-
-Após a discussão do exercício, a coordenação fornecerá a versão científica validada e as configurações definitivas. O destino pretendido é o WGRS 2027, sujeito à chamada oficial. Não use o prazo de janeiro da trilha principal como prazo deste workshop. Preserve as hipóteses, os resultados e as respostas individuais para a reunião; a redação e integração do artigo ficarão com a coordenação.
+Entregue a pasta completa, comandos, gráficos e respostas (5–10 linhas por questão). Não é necessário redigir o artigo. O [exercício v1](../../training/README.md) permanece disponível, mas não repita seleção usando os rótulos do teste.

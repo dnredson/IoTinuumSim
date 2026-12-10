@@ -1,55 +1,40 @@
-# E02 — Alocação de serviços (Service Placement)
+# E02 — Alocação de serviços no gerenciamento do continuum
 
-**Objetivo:** compreender o trade-off entre velocidade computacional e comunicação no IoTinuum.
+Objetivo: investigar os trade-offs de computação, rede, carga e granularidade na alocação. Dedicação sugerida: 3–5 horas. O destino pretendido é o WGRS 2027.
 
-Tempo previsto: 2–4 horas. Este é um exercício de treinamento; não use seus resultados no artigo.
+## 1. Prepare o ambiente
 
-**Relação com o WGRS:** a alocação é uma decisão de gerenciamento de recursos distribuídos. Seu papel é identificar condições em que políticas simples ganham ou perdem e explicar o custo computacional e de comunicação. Não há uma política que precisamos provar vencedora.
+Siga o [tutorial comum v2](../../study/README.md) e rode `python -m study.validate`. Leia o [protocolo](../../study/PROTOCOL.md). Você não depende dos resultados de E01.
 
-## Passo 1 — Preparação
+## 2. Aprenda os conceitos
 
-Siga o [tutorial de instalação e modelo comum](../../training/README.md). Você não precisa do código ou dos resultados de E01.
+Cloud-first escolhe o estágio mais remoto viável. Edge-first escolhe o mais próximo viável. Latency-aware usa uma estimativa local de conclusão a partir dos predecessores, comunicação e computação, incluindo retorno ao Mist quando avalia um terminal. Não é um ótimo global e ignora contenção na decisão; a execução simulada inclui filas. Leia `prepare` e `evaluate` em `study/model.py`.
 
-## Passo 2 — Entenda a teoria
+Faça um cálculo manual: uma função de 10 unidades de trabalho e 24 MB, entrada de 0,05 MB no Mist. Compare o custo parcial de computar no Mist e Fog, sem retorno, com fator de rede 1 e 3. Use os parâmetros nominais e o overhead do protocolo. O que muda quando há requisições simultâneas competindo por um núcleo?
 
-Alocação (placement ou binding) associa cada serviço a um nó que satisfaça suas restrições. Um nó próximo dos sensores reduz deslocamento de dados, mas pode ter menor capacidade computacional. Um nó na nuvem pode executar mais rapidamente, porém requer comunicação adicional.
+## 3. Escreva uma hipótese
 
-Neste exercício o agrupamento é sempre em pares. Comparamos:
-- `cloud`: escolhe o estágio mais distante (Cloud) que comporta o serviço.
-- `edge`: escolhe o estágio mais próximo do Mist que comporta o serviço.
-- `latency`: escolhe o estágio viável com menor custo local estimado de comunicação e computação; na última etapa considera o retorno ao Mist. É uma heurística gulosa, não um ótimo global.
+Qual política tende a ser melhor quando a rede piora? E quando o intervalo de chegada é menor? O agrupamento muda a resposta? Uma política adaptativa pode perder por ignorar as filas? Registre antes de executar.
 
-Leia a função `evaluate` em `training/lab.py`. Identifique como a memória exclui nós inviáveis e como a função `transfer` calcula o custo de um enlace.
-
-## Passo 3 — Faça uma previsão
-
-Considere um serviço com 10 unidades de trabalho que exige 50 MB de memória e recebe 0,05 MB de dados no Mist. Desconsidere os 2 ms de overhead, que são iguais nas duas opções, e o retorno para este cálculo parcial. Calcule o tempo local (Mist) e o tempo de enviá-lo ao Fog (computação + comunicação). Repita com a latência de rede multiplicada por 3. Qual destino parece melhor em cada caso? Anote sua hipótese sobre as três políticas.
-
-## Passo 4 — Execute a referência
+## 4. Execute as duas campanhas
 
 ```bash
-python -m experiments.E02_placement.run --network 1 --out training_outputs/e02/base
+python -m experiments.E02_placement.study --profile nominal --out study_outputs/e02/base
+python -m experiments.E02_placement.study --profile stress --out study_outputs/e02/modified
 ```
 
-O programa usa 60 cenários e três políticas, gerando 180 linhas. Observe `policy`, `network_factor`, `placement`, `latency_ms` e `traffic_mb_hop`. Abra `latency.png` e `traffic.png`. O multiplicador 1 preserva a condição de rede de cada cenário.
+São 81 grupos × 3 condições de rede × 2 intervalos × 3 agrupamentos × 3 políticas = 4.374 avaliações em cada campanha. O perfil stress altera simultaneamente capacidade de CPU, núcleos, banda e overhead; é um teste de robustez, não permite atribuir a diferença a um único parâmetro. Para isolar rede e carga, compare níveis dentro de cada perfil mantendo grupo, fusão e política fixos.
 
-## Passo 5 — Piora controlada da rede
+## 5. Leia os resultados
 
-```bash
-python -m experiments.E02_placement.run --network 3 --out training_outputs/e02/modified
-```
+results.csv registra group, topology, network, interval_ms, fusion, policy, placement, mean_ms, p95_ms, traffic_mb_hop, feasible. Os estágios são 0 Mist, 1 Fog, 2 Cloud. summary.csv separa condições; paired_ci.csv mostra diferenças relativas de latência frente a cloud, com agrupamento e contexto iguais e bootstrap por grafo. Delta negativo favorece a política analisada. Os gráficos mostram médias descritivas. Não conclua sobre consumo energético ou perda de pacotes.
 
-O multiplicador 3 aumenta os custos simulados de propagação e transmissão; não muda a cadeia, as capacidades dos nós nem o agrupamento. Compare o mesmo `group` e `variant` entre as duas execuções, e procure uma mudança de decisão na política `latency`. Não trate o multiplicador como medida real de uma rede.
+## 6. Interprete e entregue
 
-## Passo 6 — Interprete e entregue
+1. Mostre o cálculo manual e a hipótese.
+2. Escolha um grupo e compare as três políticas com a mesma fusão, variando apenas a rede. A alocação mudou? A latência também?
+3. Fixe o fator de rede e compare os intervalos de chegada; explique o papel das filas.
+4. Compare o mesmo cenário em nominal e stress; explique por que a mudança de várias capacidades não permite identificar uma causa isolada.
+5. Use paired_ci.csv para discutir uma política em uma topologia e descreva uma limitação.
 
-1. Mostre o cálculo manual e explique o trade-off entre Mist e Fog.
-2. A política Cloud-first teve sempre menor latência? Mostre pelo menos um cenário que sustente sua resposta.
-3. Escolha um cenário e compare o placement antes/depois para a política Latency-aware. Se não mudou, explique por quê ou procure outro cenário.
-4. Explique por que a decisão local não garante a melhor alocação global; cite uma limitação do modelo.
-
-Entregue as duas pastas, os gráficos, o cálculo manual, comandos e respostas. Não é necessário escrever uma seção do artigo.
-
-## Próxima etapa
-
-Após a discussão do exercício, a coordenação fornecerá a versão científica validada e as configurações definitivas. O destino pretendido é o WGRS 2027, sujeito à chamada oficial. Não use o prazo de janeiro da trilha principal como prazo deste workshop. Preserve as hipóteses, os resultados e as respostas individuais para a reunião; a redação e integração do artigo ficarão com a coordenação.
+Entregue as duas pastas, comandos, gráficos e respostas (5–10 linhas por questão). O [exercício v1](../../training/README.md) é opcional. Não é necessário escrever o artigo.

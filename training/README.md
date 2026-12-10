@@ -1,4 +1,6 @@
-# Comece aqui — laboratório guiado
+# Laboratório inicial v1 — exercício analítico opcional
+
+**Atualização:** a atividade principal agora é o [piloto experimental v2](../study/README.md). Este roteiro permanece disponível para revisão dos conceitos e comparação histórica; os resultados v1 não serão usados como evidência confirmatória.
 
 Este material é **de treinamento**, não é a campanha científica do artigo. O objetivo é aprender a executar e explicar um experimento sem depender dos outros bolsistas. O trabalho coletivo tem como destino pretendido o WGRS 2027 (Workshop de Gerência e Operação de Redes e Serviços, SBRC), condicionado à chamada oficial. Investigaremos trade-offs de gerenciamento de serviços e quando IA pode ou não agregar valor.
 

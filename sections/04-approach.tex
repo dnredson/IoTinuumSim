@@ -1,9 +1,9 @@
 \section{Candidate Management Strategies}
 \label{sec:approach}
 
-The planned candidate set combines three function-grouping strategies (no fusion, sequential fusion, and communication-aware fusion) with three placement policies (cloud-first, edge-first, and latency-aware). Lightweight supervised selectors, including a decision tree and random forest, will be examined as mechanisms for choosing among these alternatives using information available before placement.
+The planned candidate set combines three function-grouping strategies (no fusion, sequential fusion, and communication-aware fusion) with three placement policies (cloud-first, edge-first, and latency-aware). Lightweight supervised selectors, including a decision tree and random forest classifier and a random forest regressor predicting candidate log-latencies, will be examined as mechanisms for choosing among these alternatives using information available before placement. The classification objective favors correct strategy labels, whereas regression estimates the operational cost of alternatives.
 
-The evaluation will include a fixed strategy selected on training data, a competitive context-sensitive deterministic selector, and exhaustive evaluation of the candidate set as a reference. The purpose is to identify conditions in which learning is useful, equivalent, or detrimental. The selection overhead must be distinguished from the resulting application latency.
+The evaluation will include a fixed strategy selected on training data, a context-sensitive deterministic selector based on a queue-free critical-path estimate with a fluid bottleneck penalty, and exhaustive evaluation of the candidate set as a reference. The purpose is to identify conditions in which learning is useful, equivalent, or detrimental. The selection overhead must be distinguished from the resulting application latency.
 
 % TODO: Specify algorithms, tie-breaking, feasible fallback and feature availability.
 % TODO: Justify the candidate set and baseline competitiveness from related work.

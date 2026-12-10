@@ -1,5 +1,5 @@
-# E00 — Simulator validation
+# E00 — Validação do piloto e preparação da campanha confirmatória
 
-Pending implementation. Validate analytical cases, queues, dependencies, communication, constraints and reproducibility before collecting scientific results.
+Execute `python -m study.validate`. O teste inclui computação em um nó, cadeia, fork-join, fila de CPU, FIFO de enlace, tráfego, inviabilidade e repetição determinística. Compare os CSVs em execuções repetidas, preservando versões e sementes. Isso verifica o modelo implementado contra casos analíticos, não demonstra validade externa.
 
-Target venue: WGRS 2027, pending its official call. The training smoke test is not a substitute for scientific validation. The final campaign must use a validated discrete-event simulator, justified parameters and sensitivity analysis, with reproducible seeds and held-out scenario families for learned selection.
+Leia [o protocolo v2](../../study/PROTOCOL.md). Antes de utilizar os resultados em uma submissão: revisão independente das semânticas, justificativa quantitativa dos parâmetros, sensibilidade, revisão bibliográfica, congelamento da versão e novos grupos para confirmação. Não publique saídas do validador privado nem resultados preliminares identificáveis.
