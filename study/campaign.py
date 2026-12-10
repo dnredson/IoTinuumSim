@@ -11,7 +11,7 @@ def main(experiment):
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--threshold",type=float,default=.25)
     p.add_argument("--profile",choices=("nominal","stress"),default="nominal")
-    p.add_argument("--groups",type=int,default=27)
+    p.add_argument("--groups",type=int,default=81)
     a=p.parse_args()
     if a.groups<3 or a.groups%3 or a.threshold<0: p.error("groups multiple of 3, threshold >= 0")
     rows=[]
