@@ -207,13 +207,17 @@ def bounds(s,p,n):
 def search(s,plans,n,level=3,epsilon=0,budget=None,oracle=None):
     """Best-bound search. oracle is allowed only for explicitly offline ablation."""
     lbs=[bounds(s,p,n)[level] for p in plans]
-    order=sorted(range(len(plans)),key=lambda i:(lbs[i],i))
-    upper=None;chosen=None;evaluated=0;budget=len(plans) if budget is None else budget
+    return search_precomputed(lbs,lambda i:simulate(s,plans[i],n) if oracle is None else oracle[i],epsilon,budget)
+
+def search_precomputed(lbs,evaluate_one,epsilon=0,budget=None):
+    if not lbs or (budget is not None and budget<1):raise ValueError("empty pool or budget")
+    order=sorted(range(len(lbs)),key=lambda i:(lbs[i],i))
+    upper=None;chosen=None;evaluated=0;budget=len(lbs) if budget is None else budget
     for j,i in enumerate(order):
         if upper is not None and (lbs[i]>=upper or 100*(upper-lbs[i])<=epsilon*lbs[i]):
             return chosen,upper,min(upper,lbs[i]),evaluated
         if evaluated>=budget:return chosen,upper,min(upper,lbs[i]),evaluated
-        v=simulate(s,plans[i],n) if oracle is None else oracle[i]
+        v=evaluate_one(i)
         evaluated+=1
         if upper is None or v<upper:upper=v;chosen=i
     return chosen,upper,upper,evaluated
