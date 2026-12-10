@@ -1,7 +1,8 @@
-\section{Problem Definition}
+\section{Service Management Problem}
 \label{sec:problem}
 
-% TODO: Formalize the application DAG, infrastructure graph, function resource
-% demands, communication costs, service grouping and feasible placement.
-% TODO: Specify objective, constraints, assumptions and decision space.
-% TODO: Distinguish the best candidate configuration from a global optimum.
+The planned model represents an application as a directed acyclic graph of functions and an infrastructure as heterogeneous nodes connected by communication links. A grouping partitions the functions into service units while preserving dependencies; placement assigns those units to feasible nodes. The management objective is to reduce end-to-end latency while respecting resource and dependency constraints. Communication volume and deadline violations provide additional evaluation dimensions.
+
+% TODO: Formalize grouping validity, resource reservations, execution and network model.
+% TODO: Specify constraints, deadlines and treatment of infeasible candidates.
+% TODO: Define the candidate set; its best feasible member is not a global optimum.

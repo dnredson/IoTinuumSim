@@ -4,6 +4,8 @@
 
 Tempo previsto: 2–4 horas. Este é um exercício de treinamento; não use seus resultados no artigo.
 
+**Relação com o WGRS:** a alocação é uma decisão de gerenciamento de recursos distribuídos. Seu papel é identificar condições em que políticas simples ganham ou perdem e explicar o custo computacional e de comunicação. Não há uma política que precisamos provar vencedora.
+
 ## Passo 1 — Preparação
 
 Siga o [tutorial de instalação e modelo comum](../../training/README.md). Você não precisa do código ou dos resultados de E01.
@@ -47,3 +49,7 @@ O multiplicador 3 aumenta os custos simulados de propagação e transmissão; n�
 4. Explique por que a decisão local não garante a melhor alocação global; cite uma limitação do modelo.
 
 Entregue as duas pastas, os gráficos, o cálculo manual, comandos e respostas. Não é necessário escrever uma seção do artigo.
+
+## Próxima etapa
+
+Após a discussão do exercício, a coordenação fornecerá a versão científica validada e as configurações definitivas. O destino pretendido é o WGRS 2027, sujeito à chamada oficial. Não use o prazo de janeiro da trilha principal como prazo deste workshop. Preserve as hipóteses, os resultados e as respostas individuais para a reunião; a redação e integração do artigo ficarão com a coordenação.

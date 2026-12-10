@@ -1,8 +1,9 @@
-\section{Learning-Assisted Selection}
+\section{Candidate Management Strategies}
 \label{sec:approach}
 
-% Proposed approach, subject to protocol review:
-% 1. Function grouping (no fusion, sequential fusion, communication-aware fusion).
-% 2. Service placement (cloud-first, edge-first, latency-aware).
-% 3. Supervised selection among candidate strategy combinations.
-% TODO: Define algorithms, feature availability and handling of infeasible choices.
+The planned candidate set combines three function-grouping strategies (no fusion, sequential fusion, and communication-aware fusion) with three placement policies (cloud-first, edge-first, and latency-aware). Lightweight supervised selectors, including a decision tree and random forest, will be examined as mechanisms for choosing among these alternatives using information available before placement.
+
+The evaluation will include a fixed strategy selected on training data, a competitive context-sensitive deterministic selector, and exhaustive evaluation of the candidate set as a reference. The purpose is to identify conditions in which learning is useful, equivalent, or detrimental. The selection overhead must be distinguished from the resulting application latency.
+
+% TODO: Specify algorithms, tie-breaking, feasible fallback and feature availability.
+% TODO: Justify the candidate set and baseline competitiveness from related work.

@@ -1,9 +1,10 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Applications in the IoT computing continuum may involve multiple interdependent functions distributed across heterogeneous computing nodes. Grouping functions into services and selecting their placement are related decisions: grouping changes communication boundaries and the set of feasible deployments.
+Managing services across the IoT computing continuum requires decisions about how application functions are grouped into deployable units and where those units are executed. A deployment close to the data source may reduce communication costs, while more capable remote resources may reduce processing time. Grouping functions changes communication boundaries, resource requirements, and placement flexibility. Consequently, these decisions should be examined jointly from a service-management perspective.
 
-This study investigates the relationship between function grouping and service placement under controlled simulated conditions and examines whether lightweight supervised learning can assist in selecting among candidate strategies.
+Rather than proposing a new general-purpose optimization algorithm, this exploratory study aims to characterize the trade-offs among simple grouping and placement strategies and investigate under which conditions lightweight supervised learning can assist their selection. In particular, learning should be evaluated against context-sensitive deterministic alternatives, not assumed to provide an advantage.
 
-% TODO: Establish the research gap from verified related work.
-% TODO: State contributions only after validation and evaluation.
+The planned investigation addresses three questions: (i) how grouping changes deployment and communication costs; (ii) how infrastructure conditions affect placement decisions; and (iii) when learned selection offers useful decision quality relative to deterministic selection and exhaustive evaluation of a finite candidate set. The intended contribution is an experimental characterization within the validated simulation scope, including negative or inconclusive findings.
+% TODO: Establish the precise research gap and cite verified related work.
+% TODO: Revise the contribution statements after the experimental campaign.

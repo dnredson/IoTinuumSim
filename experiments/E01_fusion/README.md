@@ -4,6 +4,8 @@
 
 Tempo previsto: 2–4 horas. Este é um exercício de treinamento; não use seus resultados no artigo.
 
+**Relação com o WGRS:** o agrupamento define as unidades de gerenciamento de serviços. Seu papel é explicar quando reduzir fronteiras pode diminuir overhead e quando pode limitar a alocação. Não é necessário demonstrar uma melhoria universal; resultados negativos também são informativos.
+
 ## Passo 1 — Preparação
 
 Siga o [tutorial de instalação e modelo comum](../../training/README.md). Faça os comandos na raiz do projeto.
@@ -44,3 +46,7 @@ Não altere outros parâmetros. Compare as mesmas cadeias e variantes entre as d
 4. Quais limitações impedem generalizar a conclusão para um ambiente real?
 
 Entregue as duas pastas, os desenhos ou uma imagem deles, os gráficos, os comandos e as respostas. Não é necessário escrever uma seção do artigo.
+
+## Próxima etapa
+
+Após a discussão do exercício, a coordenação fornecerá a versão científica validada e as configurações definitivas. O destino pretendido é o WGRS 2027, sujeito à chamada oficial. Não use o prazo de janeiro da trilha principal como prazo deste workshop. Preserve as hipóteses, os resultados e as respostas individuais para a reunião; a redação e integração do artigo ficarão com a coordenação.

@@ -1,4 +1,4 @@
-# Project state — IoTinuumSim / SBRC 2027
+# Project state — IoTinuumSim / WGRS 2027
 
 Last updated: 2026-12-10
 
@@ -10,7 +10,8 @@ Last updated: 2026-12-10
 - [ ] Freeze research questions, assumptions, factors, levels, seeds and analysis protocol.
 - [ ] Implement and validate shared discrete-event simulator and reference strategies.
 - [ ] Generate independent reference scenarios and learning dataset.
-- [ ] Prepare guided E01, E02 and E03 tutorials and run pilots.
+- [x] Prepare guided E01, E02 and E03 training tutorials.
+- [ ] Verify training scripts locally and complete student pilots.
 - [ ] Execute and reproduce final experiments, analyze and write the manuscript.
 
 No experimental results, validated simulator, or established novelty claim exist at this checkpoint.
@@ -27,15 +28,14 @@ Investigate how function grouping and service placement interact in a heterogene
 
 All fronts receive a shared simulator and starter scripts. Each participant formulates a hypothesis, makes one controlled modification, executes the experiment and interprets the result. The simulator uses simulated time, not host wall-clock time, for performance metrics. Software versions and seeds must be recorded. Validate analytical cases, DAG integrity, resource and network behavior, and cross-host reproducibility before the final campaign.
 
-## Internal milestones (provisional)
+## Internal milestones (provisional; WGRS call not yet confirmed)
 
-- Dec 12: research scope and literature.
-- Dec 17: reference simulator, validation, dataset and tutorials.
-- Dec 23: pilots.
-- Jan 8: final experiment delivery.
-- Jan 10: integration and go/no-go review.
-- Jan 11: planned registration.
-- Jan 18: planned submission.
+- December 2026: verify training scripts locally; distribute tutorials; discuss hypotheses and pilot outputs. No mandatory work during the holiday break.
+- January 2027: literature review, freeze research questions and protocol, implement and validate the scientific simulator.
+- February 2027: execute final campaigns, evaluate sensitivity and learning generalization, reproduce and consolidate results.
+- March 2027: draft, review and submit if compatible with the official WGRS call. Set actual internal deadlines after the call is published.
+
+The former Jan 11 registration / Jan 18 submission milestones concerned the SBRC main track and are superseded for this project.
 
 Confirm official submission requirements before submission. The repository is currently public; review anonymization and visibility before sharing manuscript or unpublished results.
 
@@ -46,3 +46,11 @@ Confirm official submission requirements before submission. The repository is cu
 ## Training checkpoint — 2026-12-10
 
 Guided Portuguese training tutorials and runnable starter scripts are prepared for E01/E02/E03, independent of one another. They use a separate deterministic analytical chain model with illustrative values, no contention or parallelism, and are not the planned scientific discrete-event simulator. No scientific results are produced or accepted by this checkpoint. Pilot execution and cross-platform verification remain pending. Final protocol, scientific implementation and validation remain open.
+
+## Venue decision — 2026-12-10
+
+The intended submission is WGRS 2027, not the SBRC main track. Provisional manuscript title: Learning-Assisted Service Management in the IoT Computing Continuum: Exploring Function Grouping and Placement Trade-offs.
+
+The contribution is an exploratory, reproducible characterization of service-management trade-offs, including whether lightweight learning improves decisions over competitive deterministic alternatives. Existing joint fusion and placement literature must be acknowledged. No claim that machine learning is necessary or better is made in advance. The scientific protocol must compare a context-sensitive deterministic baseline, fixed strategy selected using training data, and exhaustive evaluation of the candidate set; measure decision quality and decision cost separately; validate simulated parameters and assess sensitivity. Training data are not scientific evidence. Any later main-track extension must cite the workshop paper and contribute substantial new scientific results (e.g. new algorithms, dynamic binding, and physical validation); do not submit duplicate contributions.
+
+Repository visibility and anonymous-review requirements must be checked against the WGRS call. The supervisor's local acceptance runner is deliberately not part of the repository or student deliverables. Local acceptance testing does not replace validation of the scientific simulator.

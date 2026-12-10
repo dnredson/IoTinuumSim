@@ -4,6 +4,8 @@
 
 Tempo previsto: 3–5 horas. Este é um exercício de treinamento, não a avaliação científica final. Não exige GPU, RL, GNN ou código dos demais alunos.
 
+**Relação com o WGRS:** investigaremos quando vale a pena utilizar IA para auxiliar o gerenciamento de serviços. Não é obrigatório que a IA supere as regras; explique também resultados equivalentes ou piores. A comparação final incluirá um seletor determinístico sensível ao contexto e o custo de decisão, além da qualidade; este exercício usa baselines simplificadas.
+
 ## Passo 1 — Preparação
 
 Siga o [tutorial de instalação e modelo comum](../../training/README.md). O dataset será gerado automaticamente pelo código, sem depender de E01 ou E02.
@@ -48,3 +50,7 @@ Compare `summary.csv` e as regras das árvores. O conjunto de treino e teste dev
 4. Compare com a estratégia fixa e a heurística. O modelo realmente melhorou as decisões? Quais limitações impedem afirmar que funcionaria em um sistema real?
 
 Entregue as duas pastas, gráficos, comandos, respostas e a versão do scikit-learn. Não é necessário escrever uma seção do artigo.
+
+## Próxima etapa
+
+Após a discussão do exercício, a coordenação fornecerá a versão científica validada e as configurações definitivas. O destino pretendido é o WGRS 2027, sujeito à chamada oficial. Não use o prazo de janeiro da trilha principal como prazo deste workshop. Preserve as hipóteses, os resultados e as respostas individuais para a reunião; a redação e integração do artigo ficarão com a coordenação.

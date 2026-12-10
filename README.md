@@ -1,10 +1,10 @@
 # IoTinuumSim
 
-Research prototype for simulation-based evaluation of function grouping and service placement in the IoT Computing Continuum.
+Research prototype for simulation-based evaluation of function grouping and service placement in the IoT Computing Continuum. Intended venue: WGRS 2027 (SBRC workshop), subject to the official call. The focus is exploratory service management and the conditions under which lightweight learning adds value, rather than a claim of a new general-purpose optimizer.
 
 ## Status
 
-Initial planning and manuscript scaffold. No experimental results or validated scientific claims yet.
+Initial planning, training labs and manuscript scaffold. No validated scientific results or established novelty claims yet. The January main-track deadline is no longer the target for this project.
 
 ## Manuscript
 

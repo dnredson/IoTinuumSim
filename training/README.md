@@ -1,6 +1,6 @@
 # Comece aqui — laboratório guiado
 
-Este material é **de treinamento**, não é a campanha científica do artigo. O objetivo é aprender a executar e explicar um experimento sem depender dos outros bolsistas.
+Este material é **de treinamento**, não é a campanha científica do artigo. O objetivo é aprender a executar e explicar um experimento sem depender dos outros bolsistas. O trabalho coletivo tem como destino pretendido o WGRS 2027 (Workshop de Gerência e Operação de Redes e Serviços, SBRC), condicionado à chamada oficial. Investigaremos trade-offs de gerenciamento de serviços e quando IA pode ou não agregar valor.
 
 ## 1. Preparação (uma única vez)
 
@@ -48,7 +48,7 @@ O tempo calculado não depende da velocidade do seu notebook. O tempo que seu co
 - [E02 — Alocação de serviços](../experiments/E02_placement/README.md)
 - [E03 — Seleção com IA](../experiments/E03_learning/README.md)
 
-Cada roteiro é independente, usa o mesmo modelo e tem previsão de 2–4 horas de treinamento. O trabalho científico posterior será orientado separadamente.
+Cada roteiro é independente, usa o mesmo modelo e tem previsão de 2–5 horas de treinamento. O trabalho científico posterior será orientado separadamente. O cronograma provisório prevê treinamento em dezembro, simulador científico em janeiro, experimentos em fevereiro e redação em março, sem assumir uma data oficial de submissão. A entrega deste exercício será combinada na reunião de acompanhamento, sem trabalho obrigatório no recesso.
 
 ## 4. Entrega e reprodutibilidade
 
