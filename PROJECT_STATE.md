@@ -42,3 +42,7 @@ Confirm official submission requirements before submission. The repository is cu
 ## Template provenance
 
 `sbc-template.sty` and `sbc.bst` copied from the existing SBRC2027 repository at commit `a0761094f50b3614effd1b3d9ff1bf6b66bd78d1`, without intentional modifications. Root file: `main.tex`. Use pdfLaTeX and BibTeX. Compilation and Overleaf synchronization still require verification.
+
+## Training checkpoint — 2026-12-10
+
+Guided Portuguese training tutorials and runnable starter scripts are prepared for E01/E02/E03, independent of one another. They use a separate deterministic analytical chain model with illustrative values, no contention or parallelism, and are not the planned scientific discrete-event simulator. No scientific results are produced or accepted by this checkpoint. Pilot execution and cross-platform verification remain pending. Final protocol, scientific implementation and validation remain open.

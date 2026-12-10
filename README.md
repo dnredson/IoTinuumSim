@@ -13,3 +13,13 @@ The SBC LaTeX manuscript uses `main.tex` as the root document. Import the reposi
 ## Reproducibility
 
 See `PROJECT_STATE.md` for the project status and next steps. Simulation and experiments will be added only after the protocol is defined and validated.
+
+## Laboratório guiado (português)
+
+Material independente de treinamento, separado do protocolo científico. Comece pela [instalação e teoria comum](training/README.md), depois escolha a sua atividade:
+
+- [E01 — Agrupamento de funções](experiments/E01_fusion/README.md)
+- [E02 — Alocação de serviços](experiments/E02_placement/README.md)
+- [E03 — Aprendizado supervisionado](experiments/E03_learning/README.md)
+
+Os exercícios usam um modelo analítico simplificado de cadeias, não o simulador científico SimPy. Nenhum resultado didático é evidência do artigo.

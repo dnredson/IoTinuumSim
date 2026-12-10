@@ -24,3 +24,6 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .DS_Store
+
+# Local training outputs (not scientific data)
+training_outputs/
