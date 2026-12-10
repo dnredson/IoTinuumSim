@@ -9,12 +9,14 @@ Last updated: 2026-12-10
 - [ ] Verify closest related work and delimit the scientific contribution.
 - [ ] Freeze research questions, assumptions, factors, levels, seeds and analysis protocol.
 - [x] Implement exploratory v2 DES and reference strategies.
-- [ ] Run v2 acceptance checks; independently review and calibrate scientific model.
+- [x] Run v2 local acceptance checks (Windows; all five campaigns replayed, deterministic CSVs identical).
+- [ ] Independently review and calibrate scientific model.
 - [x] Implement disjoint reference scenario generation and grouped learning evaluation.
 - [ ] Execute and inspect v2 dataset; freeze independent confirmatory groups.
 - [x] Prepare guided E01, E02 and E03 training tutorials.
 - [x] Verify v1 training scripts locally (Windows; six repeatable campaigns).
-- [ ] Complete student pilots and verify v2 locally.
+- [x] Verify v2 locally.
+- [ ] Complete student pilots.
 - [ ] Execute and reproduce final experiments, analyze and write the manuscript.
 
 No experimental results, validated simulator, or established novelty claim exist at this checkpoint.
@@ -61,3 +63,7 @@ Repository visibility and anonymous-review requirements must be checked against 
 ## Exploratory v2 checkpoint — 2026-12-10
 
 The v1 local acceptance report passed its functional and repeatability checks. Its exploratory accuracy/regret discrepancy motivates, but does not confirm, the revised research question. Keep v1 artifacts and actual preliminary results private. The v2 pilot adds a deterministic Python discrete-event engine (not SimPy), DAGs, finite request batches, shared FIFO resources, controlled grouping and placement contrasts, grouped bootstrap intervals, separate development and test graph groups, cost regression, a contextual deterministic baseline, and shifted-infrastructure evaluation. See study/PROTOCOL.md. The title is revised to focus on decision quality beyond accuracy. The v2 code is published but local acceptance and independent scientific review are pending. The illustrative parameters are not calibrated; no final results or novelty claims are made. A fresh group range and frozen protocol are mandatory before confirmatory use. The private acceptance runner is not committed. Deadline metrics are deferred until application-specific deadlines are justified.
+
+## V3 Gate A — certified decision quality (exploratory)
+
+The supervisor approved investigating budget-aware certified joint grouping and placement, retaining management focus and WGRS as initial target. Main-track submission is conditional on evidence and scope; no duplicate submission. See `certified/README.md` for proof, assumptions, prior art and pilot commands. The prototype is additive; v2 code, manuscript and tutorials remain intact pending Gate A. ML ranking is deliberately deferred. The certificate covers only the finite explicit pool and deterministic simulator; floating-point implementation is not formally verified. Gate A execution, raw v2 outlier audit, literature full-text review, parameter grounding and independent confirmation remain pending. Preserve unpublished results privately.
