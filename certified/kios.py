@@ -128,7 +128,7 @@ def route(a,b,mbit,profile):
     pairs=[(a,b)] if not (min(a,b)<4 and max(a,b)==5) else [(a,4),(4,b)]
     return tuple((LINK[tuple(sorted((u,v)))],ref.ticks(1000*mbit/rate(u,v,profile)),0) for u,v in pairs)
 
-def pool(w,config,profile,cap,seed):
+def pool(w,config,profile,cap,seed,*,grouping=True):
     order=topology_order(w.n,w.edges)
     inc=[[] for _ in order];out=[[] for _ in order]
     for u,v,d in w.edges:inc[v].append(u);out[u].append((v,d))
@@ -169,7 +169,7 @@ def pool(w,config,profile,cap,seed):
             where[u]=k;finish[u]=end(k);load[k]+=cpu[u][k]
         return tuple(where[u] for u in range(len(valid)))
     partitions={}
-    for limit in (1,2,3,4,6):
+    for limit in ((1,2,3,4,6) if grouping else (1,)):
         for threshold in (0,40,80,160):
             g=partition(limit,threshold)
             if g not in partitions:partitions[g]=contract(g)
