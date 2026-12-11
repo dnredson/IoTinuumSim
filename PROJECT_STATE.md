@@ -79,3 +79,7 @@ Gate B local exploratory execution was reported successful. The next engineering
 ## V3 Gate C — 2026-12-11
 
 Gate B.1 was locally executed and analyzed as an exploratory engineering checkpoint. Its progressive deterministic search is now the reference for learned ranking. Gate C is additive: matched eager rankings, progressive analytic and residual seeding, distinct train/validation/test graph groups, exact certificate audits, count-budget and instrumented elapsed-time trace evaluation. See certified/GATE_C.md. Model performance is not assumed; retain the deterministic method if learned ranking does not add value. Local Gate C validation and execution remain pending. No manuscript or earlier implementation changes. The next phase after Gate C analysis is validation and protocol freeze rather than open-ended feature additions.
+
+## V3 Gate D.0 — external workload provenance
+
+Gate C completed locally; learning benefits mixed, progressive deterministic baseline retained pending external confirmation. User requested recognized external workload sources; preserve synthetic controlled pilots. Added pinned WfInstances manifest, strict audit/import adapter, deterministic external benchmark, and verified KIOS acquisition (format review pending). See certified/GATE_D0.md. No synthetic parameter calibration or external execution results claimed. No manuscript or prior algorithm changes. External learning transfer, family-held-out evaluation and KIOS mapping require audit before proceeding.

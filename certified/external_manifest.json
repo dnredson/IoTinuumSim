@@ -1,0 +1,264 @@
+{
+  "source": "https://github.com/wfcommons/WfInstances",
+  "commit": "60a1f4dbf346556631ca326c18e409ffa9d1684b",
+  "selection": "All Pegasus JSON blobs <= 350000 bytes at the pinned commit; audit full graph sizes 6..128, required runtime and memory, model feasibility before evaluation. No outcome-based selection.",
+  "files": [
+    {
+      "path": "pegasus/1000genome/1000genome-chameleon-2ch-100k-001.json",
+      "bytes": 79654,
+      "git_blob_sha1": "08a4afb4377ff614056aa7848e721c7254c3fb26",
+      "family": "1000genome"
+    },
+    {
+      "path": "pegasus/1000genome/1000genome-chameleon-2ch-250k-001.json",
+      "bytes": 125709,
+      "git_blob_sha1": "2bf3ba4754a3f84e31a40e7a5c85186a18958de2",
+      "family": "1000genome"
+    },
+    {
+      "path": "pegasus/1000genome/1000genome-chameleon-4ch-100k-001.json",
+      "bytes": 157253,
+      "git_blob_sha1": "7b8c54c2f246e07ddeb31965ed802645a46e11c8",
+      "family": "1000genome"
+    },
+    {
+      "path": "pegasus/1000genome/1000genome-chameleon-4ch-250k-001.json",
+      "bytes": 248036,
+      "git_blob_sha1": "645d571653073da6c89bdf0e5626bdd3f82d44c0",
+      "family": "1000genome"
+    },
+    {
+      "path": "pegasus/1000genome/1000genome-chameleon-6ch-100k-001.json",
+      "bytes": 234072,
+      "git_blob_sha1": "242fb63e44bcbc1124455d20a858615e0f6dd51e",
+      "family": "1000genome"
+    },
+    {
+      "path": "pegasus/1000genome/1000genome-chameleon-8ch-100k-001.json",
+      "bytes": 310953,
+      "git_blob_sha1": "738906942290bc374ea2d4fbc11bb8d612f1158d",
+      "family": "1000genome"
+    },
+    {
+      "path": "pegasus/cycles/cycles-chameleon-1l-1c-9p-001.json",
+      "bytes": 317232,
+      "git_blob_sha1": "4eb1c8a2ca1f112b3503348d7fe936cbe2c160c5",
+      "family": "cycles"
+    },
+    {
+      "path": "pegasus/epigenomics/epigenomics-chameleon-hep-1seq-100k-001.json",
+      "bytes": 74857,
+      "git_blob_sha1": "9731f881ae5407c7c14ffd4e51c9c69a4e29cbf2",
+      "family": "epigenomics"
+    },
+    {
+      "path": "pegasus/epigenomics/epigenomics-chameleon-hep-1seq-50k-001.json",
+      "bytes": 133888,
+      "git_blob_sha1": "bc0dce3ffdd705e5aef6f7655496736bd3007af9",
+      "family": "epigenomics"
+    },
+    {
+      "path": "pegasus/epigenomics/epigenomics-chameleon-hep-2seq-100k-001.json",
+      "bytes": 217086,
+      "git_blob_sha1": "7370d27785292ddb7b08558389dceac965233a82",
+      "family": "epigenomics"
+    },
+    {
+      "path": "pegasus/epigenomics/epigenomics-chameleon-ilmn-1seq-100k-001.json",
+      "bytes": 256427,
+      "git_blob_sha1": "bde4fbcdc6c1c06c158b538f45ec9cb62b0a7ae3",
+      "family": "epigenomics"
+    },
+    {
+      "path": "pegasus/montage/montage-chameleon-2mass-005d-001.json",
+      "bytes": 111791,
+      "git_blob_sha1": "f64c0e10b62cec62c181c3b2815e3112653bff30",
+      "family": "montage"
+    },
+    {
+      "path": "pegasus/montage/montage-chameleon-2mass-01d-001.json",
+      "bytes": 203826,
+      "git_blob_sha1": "7458bbf0cf38271cf2f2b98224cee581ccfb5fb5",
+      "family": "montage"
+    },
+    {
+      "path": "pegasus/montage/montage-chameleon-dss-05d-001.json",
+      "bytes": 107546,
+      "git_blob_sha1": "dc869c038f4c45f465bf6c30c477f1f27ab8ce9e",
+      "family": "montage"
+    },
+    {
+      "path": "pegasus/seismology/seismology-chameleon-100p-001.json",
+      "bytes": 175472,
+      "git_blob_sha1": "13a1c0b3e62b5b65fc37d7e7ba9abe311ce29ee9",
+      "family": "seismology"
+    },
+    {
+      "path": "pegasus/seismology/seismology-chameleon-200p-001.json",
+      "bytes": 347894,
+      "git_blob_sha1": "5217e1fa9a4074e65f615577a87ea21618144659",
+      "family": "seismology"
+    },
+    {
+      "path": "pegasus/soykb/soykb-chameleon-10fastq-10ch-001.json",
+      "bytes": 269952,
+      "git_blob_sha1": "92e9814aeacb198e2a4de24237424db68317dcda",
+      "family": "soykb"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-10a-001.json",
+      "bytes": 38312,
+      "git_blob_sha1": "821ae2ed48cc31cdf54d2e618762599004893643",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-10a-002.json",
+      "bytes": 38338,
+      "git_blob_sha1": "5b8742f2a71526709ac65e691669b5bd61be81b2",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-10a-003.json",
+      "bytes": 38331,
+      "git_blob_sha1": "f554106cf1bf6edbc1d03b7ba90f5c3cea278733",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-10a-004.json",
+      "bytes": 38309,
+      "git_blob_sha1": "dcc57e324c6257e1912edf1d13753694bc1904e8",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-10a-005.json",
+      "bytes": 38328,
+      "git_blob_sha1": "1f4d01ffb82650e8e50d80e9ed5e33fa49c32c6f",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-20a-001.json",
+      "bytes": 72365,
+      "git_blob_sha1": "16608ac3100d7b5701142a0844bfa012626c181e",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-20a-002.json",
+      "bytes": 72369,
+      "git_blob_sha1": "4939548f2a568b9ff7783a1edacc7aab0c3569e9",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-20a-003.json",
+      "bytes": 72349,
+      "git_blob_sha1": "1390c8ad7b616ad645372920dd22638c9ff39c8a",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-20a-004.json",
+      "bytes": 71901,
+      "git_blob_sha1": "c17d615ddc0ba444a686ddf9aeaad91f724c6de6",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-20a-005.json",
+      "bytes": 72367,
+      "git_blob_sha1": "959fe4345f9ac4d312d74e2d51257df64a083ce0",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-30a-001.json",
+      "bytes": 108471,
+      "git_blob_sha1": "59bbfa30752d3815d95fb72efde818e6471e7710",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-30a-002.json",
+      "bytes": 108498,
+      "git_blob_sha1": "7499d5b355708c7eef9404f15b61f66be92f9b07",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-30a-003.json",
+      "bytes": 108953,
+      "git_blob_sha1": "2978caee25f70f48deda4371953137fe4e01742b",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-30a-004.json",
+      "bytes": 108479,
+      "git_blob_sha1": "f7b770e4130aa1f43b9325a35c457ac4d39b0c27",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-30a-005.json",
+      "bytes": 108493,
+      "git_blob_sha1": "cdf5d6a043eb331b7dad569506ff12af7c4cdc17",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-40a-001.json",
+      "bytes": 142059,
+      "git_blob_sha1": "9db133841ebc5a98578a49e741e9d7d79abcbbb0",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-40a-002.json",
+      "bytes": 142048,
+      "git_blob_sha1": "976ea1e8553a0bd4e7efc951188f1273b703b032",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-40a-003.json",
+      "bytes": 142049,
+      "git_blob_sha1": "a47336f3827f24272da7c3383cadfdc7c39df2cb",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-40a-004.json",
+      "bytes": 142066,
+      "git_blob_sha1": "60f018122add49316d456c8498acb0ae6de5b555",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-40a-005.json",
+      "bytes": 142088,
+      "git_blob_sha1": "18785cd19f6b6a34ba41ad7eccd12df2e2ee0458",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-50a-001.json",
+      "bytes": 175621,
+      "git_blob_sha1": "7b1a52205a70a4e679fca77fa5a4ae413fcc6b3e",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-50a-002.json",
+      "bytes": 176077,
+      "git_blob_sha1": "88c1f297eda891da9a5a3f50b372e8fc2ecb9800",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-50a-003.json",
+      "bytes": 176093,
+      "git_blob_sha1": "d29ba0d14aba34462830dee171f8bc12c6d1d47e",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-50a-004.json",
+      "bytes": 175624,
+      "git_blob_sha1": "1c7bdf9b883efeee373fe28d2c376078ff35b050",
+      "family": "srasearch"
+    },
+    {
+      "path": "pegasus/srasearch/srasearch-chameleon-50a-005.json",
+      "bytes": 176105,
+      "git_blob_sha1": "4217dea593e1c27b852c27920b2b6f31583ee6d8",
+      "family": "srasearch"
+    }
+  ],
+  "kios": {
+    "doi": "10.5281/zenodo.10978009",
+    "url": "https://zenodo.org/records/10978009/files/SyntheticWorkflows.zip",
+    "md5": "8f04284c74e38db406a7c6aafa24258b"
+  }
+}
