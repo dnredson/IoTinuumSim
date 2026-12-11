@@ -75,3 +75,7 @@ Gate A local exploratory results reported by supervisor: no observed bound/certi
 ## V3 Gate B.1 — 2026-12-11
 
 Gate B local exploratory execution was reported successful. The next engineering gate preserves the exact model and ordered candidate pool, adds per-call generation caches, integer-scaled equivalent bounds, eager LB4 and progressive lazy refinement. Five-way end-to-end paired benchmark includes optimized exhaustive as a fair control. See certified/GATE_B1.md. Implementation published; local differential validation and timing pending. Adaptive method selection and learned ranking are deferred until these results are analyzed. No manuscript or student tutorial changes; no final claims. The same Gate B graphs are intentionally reused for engineering comparison, not confirmation.
+
+## V3 Gate C — 2026-12-11
+
+Gate B.1 was locally executed and analyzed as an exploratory engineering checkpoint. Its progressive deterministic search is now the reference for learned ranking. Gate C is additive: matched eager rankings, progressive analytic and residual seeding, distinct train/validation/test graph groups, exact certificate audits, count-budget and instrumented elapsed-time trace evaluation. See certified/GATE_C.md. Model performance is not assumed; retain the deterministic method if learned ranking does not add value. Local Gate C validation and execution remain pending. No manuscript or earlier implementation changes. The next phase after Gate C analysis is validation and protocol freeze rather than open-ended feature additions.

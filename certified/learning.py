@@ -38,11 +38,18 @@ def scores(s,plans,n,states,method,models,seed):
     if method=="random":
         order=list(range(len(plans)));random.Random(seed).shuffle(order)
         return {i:rank for rank,i in enumerate(order)}
+    if method=="analytic":
+        # Do not charge the deterministic baseline for ML-only features.
+        result={}
+        for i,st in enumerate(states):
+            cp=st.cp/st.scale/ref.TICKS
+            d=max([d/st.scale/ref.TICKS for d,_ in st.demands()]+[0.])
+            result[i]=log(cp+(n-1)/2*max(0.,d-s.interval))
+        return result
     xx=[];aa=[]
     for p,st in zip(plans,states):
         x,a=describe(s,p,n,st);xx.append(x);aa.append(log(a))
-    if method=="analytic":v=aa
-    elif method=="direct":v=models["direct"].predict(np.asarray(xx))
+    if method=="direct":v=models["direct"].predict(np.asarray(xx))
     elif method=="residual":v=models["residual"].predict(np.asarray(xx))+np.asarray(aa)
     else:raise ValueError(method)
     assert np.isfinite(v).all()
