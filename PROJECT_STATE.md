@@ -91,3 +91,7 @@ Gate D.0 quick local pilot reported successful; 27/42 eligible WfInstances from 
 ## WGRS scope and Gate E — 2026-12-11
 
 User selected WGRS. Central research question is when joint grouping and placement improve latency enough to justify decision cost. External D0/D1 campaigns completed locally (exploratory). Gate E adds E1 matched grouping/placement ablation and E2 KIOS budget-aware learned seeding with graph-disjoint development split. See certified/GATE_E.md. Local execution pending; no new scientific claims or manuscript/slides changes. Prior algorithms and datasets retained. Student contributions are small but substantive analyses/reproduction tasks. Limit further experiments to gaps needed to answer the central RQ, preserve negative results.
+
+## Gate E.3 — final WGRS algorithm pilot
+
+E1/E2 completed locally and were reviewed: joint optimization often but not invariably improves modeled latency; learned candidate seeding did not consistently outperform deterministic search. E3 compares fixed policies, a simple rule, a shallow decision tree and small random forest for pre-search strategy selection, with graph-disjoint development splits, exact pool-level certificates and end-to-end timings including inference. See certified/GATE_E3.md. The local run is pending. WGRS scope frozen against further algorithm additions after E3 regardless of ML outcome. No manuscript or slide changes. Remaining work: analysis, literature/proof review, student tasks and manuscript.
