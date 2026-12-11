@@ -99,7 +99,13 @@ def load(path):
                 if min(w.memory)<=0 or min(w.storage)<=0 or min(w.output)<0 or not set(w.capability)<=set(range(10)):raise ValueError("task attributes")
                 topology_order(w.n,w.edges)
                 actual_exits=set(range(w.n))-{u for u,v,d in w.edges}
-                if {u for u,e in enumerate(w.exits) if e}!=actual_exits or not set(w.exits)<={0,1}:raise ValueError("exit flags")
+                # Known anomaly in the pinned original: task 14 of 20_3 has flag 8
+                # despite having children. Preserve source flags; completion is
+                # derived from DAG sinks in simulate() and bounds, not this column.
+                discrepancies=[(u+1,e,int(u in actual_exits))
+                               for u,e in enumerate(w.exits) if e!=int(u in actual_exits)]
+                expected=[(14,8,0)] if name=="20_3" else []
+                if discrepancies!=expected:raise ValueError(f"unexpected exit flags: {name} {discrepancies}")
                 result.append(w)
     return result
 

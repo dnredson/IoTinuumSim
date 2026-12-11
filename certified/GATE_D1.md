@@ -21,3 +21,7 @@ From repository root, existing Python environment; XLSX parsing uses standard li
     python -m certified.gate_d1 --quick --out study_outputs/v3_d1_quick
 
 The archive is reused from Gate D.0; if relocated, pass --archive. Output path must be empty. This single command includes the full source audit, analytical and differential validation, then the quick benchmark. Send the output privately. Do not run full pilot until reviewed. WfCommons full evaluation, external ML transfer and physical validation remain separate next steps. Preserve synthetic results and previous algorithms. No manuscript changes yet.
+
+## Source anomaly (2026-12-11)
+
+Inspection of all 25 original worksheets found exactly one exit flag discrepancy: task ID 14 in 20_3.xlsx has IsExitTask=8, although it has children and is therefore not a DAG sink. The original README defines the flag as binary and equivalent to having no children. Retain original bytes and the source flag; derive completion from DAG sinks as before. Allow precisely this documented discrepancy for the pinned archive and reject any other discrepancy. Record source and DAG-derived values in source_audit.csv. No task, dependency, capability or cost is modified, and no graph is excluded for this redundant metadata anomaly.

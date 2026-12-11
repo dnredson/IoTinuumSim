@@ -63,7 +63,11 @@ def main():
     workflows=k.load(a.archive);checked=validate(workflows)
     audit=[]
     for w in workflows:
+        sinks=set(range(w.n))-{u for u,v,d in w.edges}
+        discrepancies=[dict(task=u+1,source_flag=e,dag_exit=int(u in sinks))
+                       for u,e in enumerate(w.exits) if e!=int(u in sinks)]
         audit.append(dict(workflow=w.name,sha256=w.sha256,tasks=w.n,edges=len(w.edges),
+                          exit_flag_discrepancies=json.dumps(discrepancies,separators=(",",":")),
                           specialized=sum(c!=0 for c in w.capability),
                           max_memory_mbit=str(max(w.memory)),max_storage_mbit=str(max(w.storage)),
                           total_output_mbit=str(sum(w.output)),
