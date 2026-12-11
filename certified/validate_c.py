@@ -10,6 +10,13 @@ class BadRanking:
         return -np.log1p(x[:,8])
 
 def main():
+    from certified.gate_c import data_for
+    from certified.learning import FEATURES
+    d=data_for((20,"linear",6,"nominal",20,6),8,"validation")
+    assert d[-1] and len(d[-1])==len(d[3])
+    for row,x in zip(d[-1],d[4]):
+        assert row["functions"]==6 and row["batch"]==6 and row["interval_ms"]==20
+        assert all(row["feature_"+k]==v for k,v in zip(FEATURES,x))
     models={"direct":BadRanking(),"residual":BadRanking()}
     checked=0
     for top in ("linear","branch","fork_join"):

@@ -37,3 +37,7 @@ From repository root, existing requirements-study.txt environment:
     python -m certified.gate_c --out study_outputs/v3_gate_c
 
 Output directories must be empty. Keep raw results private. Full campaign is CPU-only; no GPU required. All exact assertions must pass. Literature and proof review, physical calibration, quantization sensitivity and final independent confirmation remain open.
+
+## Dataset schema correction
+
+Feature export columns are prefixed with `feature_` to keep them distinct from context metadata (`functions`, `batch`, `interval_ms`). This fixes a duplicate-key error during dataset construction. Training arrays, splits, simulation, search and protocol are unchanged. The validation script now exercises dataset construction and checks feature export against the training array.

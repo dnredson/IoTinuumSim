@@ -38,7 +38,7 @@ def data_for(spec,cap,split):
         xx.append(x);aa.append(math.log(a));yy.append(math.log(y))
         rows.append(dict(split=split,**ctx,candidate=i,actual_ticks=v,lb4_ticks=lb,
             groups=json.dumps(p.groups,separators=(",",":")),
-            placement="/".join(map(str,p.placement)),**dict(zip(FEATURES,x))))
+            placement="/".join(map(str,p.placement)),**{"feature_"+key:value for key,value in zip(FEATURES,x)}))
     return s,seed,ctx,plans,np.asarray(xx),np.asarray(aa),np.asarray(yy),rows
 
 def fit(train,val,quick):
