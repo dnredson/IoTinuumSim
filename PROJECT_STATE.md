@@ -71,3 +71,7 @@ The supervisor approved investigating budget-aware certified joint grouping and 
 ## V3 Gate B — scaling and exact numeric certificates
 
 Gate A local exploratory results reported by supervisor: no observed bound/certificate violations; archive and independent review pending. Preserve Gate A unchanged. Gate B is additive: integer-time DES, exact rational bounds, larger nested deduplicated candidate pools, matched paired wall-clock benchmark and offline bound ablation. See certified/GATE_B.md. Local acceptance and evaluation are pending; no performance claims yet. Student contributions may be modest and independent; see certified/STUDENT_TASKS.md. The manuscript remains at v2 until the new scope is supported by data and independent review. Core development and rigor checks are coordination responsibilities. No change to venue decision.
+
+## V3 Gate B.1 — 2026-12-11
+
+Gate B local exploratory execution was reported successful. The next engineering gate preserves the exact model and ordered candidate pool, adds per-call generation caches, integer-scaled equivalent bounds, eager LB4 and progressive lazy refinement. Five-way end-to-end paired benchmark includes optimized exhaustive as a fair control. See certified/GATE_B1.md. Implementation published; local differential validation and timing pending. Adaptive method selection and learned ranking are deferred until these results are analyzed. No manuscript or student tutorial changes; no final claims. The same Gate B graphs are intentionally reused for engineering comparison, not confirmation.
