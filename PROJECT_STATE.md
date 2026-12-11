@@ -83,3 +83,7 @@ Gate B.1 was locally executed and analyzed as an exploratory engineering checkpo
 ## V3 Gate D.0 — external workload provenance
 
 Gate C completed locally; learning benefits mixed, progressive deterministic baseline retained pending external confirmation. User requested recognized external workload sources; preserve synthetic controlled pilots. Added pinned WfInstances manifest, strict audit/import adapter, deterministic external benchmark, and verified KIOS acquisition (format review pending). See certified/GATE_D0.md. No synthetic parameter calibration or external execution results claimed. No manuscript or prior algorithm changes. External learning transfer, family-held-out evaluation and KIOS mapping require audit before proceeding.
+
+## V3 Gate D.1 — KIOS latency adaptation
+
+Gate D.0 quick local pilot reported successful; 27/42 eligible WfInstances from two families. KIOS archive inspected and pinned by SHA-256. Added six-device model using source task latencies and capability sets from original article Tables III/IV/VI, exact resource bounds, capability-aware grouping, independent Fraction audit and matched benchmark. See certified/GATE_D1.md. This is an explicit latency-focused adaptation, not replication of the original multiobjective constraints. Local execution pending. Preserve prior algorithms and manuscript. Full external and ML evaluation follow pilot review.
