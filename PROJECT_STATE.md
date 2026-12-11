@@ -87,3 +87,7 @@ Gate C completed locally; learning benefits mixed, progressive deterministic bas
 ## V3 Gate D.1 — KIOS latency adaptation
 
 Gate D.0 quick local pilot reported successful; 27/42 eligible WfInstances from two families. KIOS archive inspected and pinned by SHA-256. Added six-device model using source task latencies and capability sets from original article Tables III/IV/VI, exact resource bounds, capability-aware grouping, independent Fraction audit and matched benchmark. See certified/GATE_D1.md. This is an explicit latency-focused adaptation, not replication of the original multiobjective constraints. Local execution pending. Preserve prior algorithms and manuscript. Full external and ML evaluation follow pilot review.
+
+## WGRS scope and Gate E — 2026-12-11
+
+User selected WGRS. Central research question is when joint grouping and placement improve latency enough to justify decision cost. External D0/D1 campaigns completed locally (exploratory). Gate E adds E1 matched grouping/placement ablation and E2 KIOS budget-aware learned seeding with graph-disjoint development split. See certified/GATE_E.md. Local execution pending; no new scientific claims or manuscript/slides changes. Prior algorithms and datasets retained. Student contributions are small but substantive analyses/reproduction tasks. Limit further experiments to gaps needed to answer the central RQ, preserve negative results.
