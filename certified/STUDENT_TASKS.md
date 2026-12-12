@@ -7,3 +7,7 @@ Não é necessário que cada bolsista implemente um algoritmo completo. As taref
 - Ana: executar E03 v2, comparar acurácia e regret, selecionar dois erros de classificação com custos diferentes em predictions.csv, refazer os cálculos e interpretar o papel do estresse. Propor uma feature disponível antes da decisão que ajude a priorizar candidatos; a coordenação implementará o aprendizado residual no Gate C após a análise de B.
 
 Os tutoriais v2 permanecem válidos para formação, mas são exploratórios. As tarefas Gate B são opcionais até a homologação local do código; não exija novos experimentos definitivos antes do protocolo congelado. Entregar comandos, versão do Git, saídas, hipóteses e interpretação própria em canal privado. Dedicação inicial sugerida: 2–4 horas por aluno (ajustar conforme disponibilidade). Não divulgar resultados preliminares no repositório público.
+
+## Atualização WGRS — 2026-12-12
+
+Para a reunião, utilizar os novos [tutoriais e scripts](../students/README.md). As atividades históricas acima permanecem disponíveis como formação opcional. A coordenação entrega os ZIPs privadamente. Não iniciar novos algoritmos ou modificar o protocolo congelado. As atividades atuais substituem as antigas como prioridade.

@@ -99,3 +99,7 @@ E1/E2 completed locally and were reviewed: joint optimization often but not inva
 ## WGRS consolidation — 2026-12-12
 
 E3 completed locally and reviewed; learned strategies did not consistently outperform always-joint. Algorithm development closed for WGRS. Reopened result archives and recomputed external and E1 candidate minima, paired speedups, E1 trade-off accounting, E2 budget summaries and E3 selected-pool outcomes. Added certified/WGRS_RESULTS.md (provenance and numerical evidence), WGRS_RELATED_WORK.md (targeted source-grounded comparison and limitations), WGRS_SCOPE.md (RQ, three experiments, proof sketch and freeze). No new algorithms, experiments, raw data publication, manuscript or slides. Independent proof review, complete novelty verification and WGRS policy check remain pending. Next: individual tutorials and manuscript/meeting materials.
+
+## WGRS student tutorials
+
+Added independent Portuguese tutorials and read-only analysis scripts for matched grouping (E1), joint decision trade-off (E1), and learned assistance (E2/E3), with controlled subset reproduction and provenance. See students/README.md. Existing frozen scientific implementations and manuscript unchanged; raw inputs shared privately. Local execution of the new student wrappers remains to be verified. Student contribution is interpretation and reproduction, not nominal attribution.
