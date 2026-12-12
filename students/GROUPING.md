@@ -1,33 +1,51 @@
-# Atividade 1 — Agrupamento de funções
+# Aula prática 1 — Agrupamento de funções
 
-**Pergunta:** quando agrupar funções beneficia a latência, mantendo a alocação constante?
+**Objetivo:** aprender o que é um DAG, como podemos agrupar funções e como avaliar o efeito do agrupamento. Não precisamos implementar um compilador novo.
 
-Imagine duas tarefas A → B que já executam no mesmo computador. Transformá-las em um único serviço não economiza uma transmissão de rede que não existia. Pode mudar a ordem de entrada na fila e a ocupação do núcleo. Se A também alimenta C, agrupá-la com B pode remover possibilidades de paralelismo. O modelo aceita somente cadeias não ramificadas, com dispositivo elegível para todo o grupo. Não implementamos compilação FaaS real.
+## Passo 0 — Preparação
 
-Leia Costless (https://doi.org/10.1109/SEC.2018.00029) e Fusionize (https://arxiv.org/abs/2204.11533), ao menos a descrição da proposta. Explique em suas palavras o propósito do agrupamento.
+Leia [CONCEPTS.md](CONCEPTS.md), seções 1–5, e siga a instalação do [tutorial geral](README.md). Os arquivos devem estar em study_outputs/student_inputs.
 
-## 1. Analisar resultados existentes
+## Passo 1 — Entenda o que estamos comparando
+
+Imagine A → B → C. Se B só depende de A e A só alimenta B, podemos testar a junção de A e B em um serviço, se houver um dispositivo que suporte as duas. Se A também alimenta D, essa contração não está permitida pela regra atual. Se A e B já estavam no mesmo dispositivo, não existia uma transmissão de rede entre elas a economizar. O efeito pode vir da forma como as filas e a CPU são ocupadas. Isso é uma hipótese sobre o modelo, não uma medição física.
+
+Exemplo resolvido: sem agrupamento 120 ms, agrupado 100 ms, mesmas alocações. Ganho=100×(120-100)/120=16,67%. Se o resultado agrupado fosse 132 ms, ganho=-10%. Portanto agrupar nem sempre melhora.
+
+## Passo 2 — Observe DAGs reais, sem desenhar manualmente
+
+```powershell
+.\.venv\Scripts\python.exe -m students.visual --archive study_outputs/student_inputs/SyntheticWorkflows.zip --results study_outputs/student_inputs/IoTinuumSim_v3_e.zip --out study_outputs/figuras_e1
+```
+
+Este comando lê os DAGs originais do KIOS e as alocações já registradas, sem rodar novas simulações. Abra agrupamento_melhora.png, agrupamento_piora.png e agrupamento_empate.png, quando existirem. As cores indicam dispositivos, as caixas mostram funções ou serviços, e as setas mostram dependências. A numeração visual F1...Fn equivale aos IDs Python 0...n-1.
+
+Abra agrupamento_exemplos.csv para saber qual candidato e contexto geraram cada figura. Compare o número de caixas antes/depois e confira se as funções conservaram a cor do dispositivo. A figura já está pronta; não precisa desenhar nada.
+
+## Passo 3 — Veja os resultados completos
 
 ```powershell
 .\.venv\Scripts\python.exe -m students.gabriel analyze --results study_outputs/student_inputs/IoTinuumSim_v3_e.zip --out study_outputs/gabriel_analysis
 ```
 
-Abra grouping_effect.png, by_size.csv e examples.csv. matched_pairs.csv liga os pares do E1 aos grupos e dispositivos originais. IDs de funções/dispositivos são base zero. Ticks são microssegundos de soma das respostas; o script divide pelo número de requisições e por 1000 para obter média em ms. Ganho positivo significa menor latência agrupada.
+Abra grouping_effect.png e by_size.csv. O gráfico mostra a fração de pares com ganho, empate e perda, não o tamanho dos ganhos. Por isso há colunas gain_gt_1pct e loss_gt_1pct. A tabela matched_pairs.csv guarda as comparações individuais. Cada par mantém os dispositivos das funções constantes. Os pares não são aplicações independentes.
 
-## 2. Reproduzir um recorte
+## Passo 4 — Registre sua interpretação
+
+Responda com frases curtas:
+1. Em uma figura, quantas funções existiam e quantos serviços restaram? Cite duas funções que foram agrupadas. Elas mudaram de dispositivo?
+2. Escolha o caso de melhora ou piora. Use o CSV da figura para converter os ticks em latência média e calcular o ganho. Compare com gain_pct.
+3. Em by_size.csv, encontre um tamanho com melhora e piora. Quantas comparações ultrapassam 1% de ganho ou perda? Qual cuidado devemos ter com diferenças muito pequenas?
+
+Depois escreva um parágrafo de 150–250 palavras: o que foi comparado, o que você observou com números, uma explicação possível e uma limitação. Não conclua que houve economia de rede quando os dispositivos não mudaram. A coordenação integrará a análise ao artigo depois da sua revisão.
+
+## Passo 5 — Se quiser aprofundar: reprodução opcional
 
 ```powershell
 .\.venv\Scripts\python.exe -m students.gabriel reproduce --archive study_outputs/student_inputs/SyntheticWorkflows.zip --out study_outputs/gabriel_repro
 .\.venv\Scripts\python.exe -m students.gabriel analyze --results study_outputs/gabriel_repro --out study_outputs/gabriel_repro_analysis
 ```
 
-Workflows 10_1 e 30_1, C1, banda midpoint, intervalos .1/1, lotes 6/24, cap128 e três repetições: 8 contextos do E1. Compare os ganhos simulados aos mesmos contextos originais; tempos locais não são comparáveis diretamente.
+Reexecuta 8 contextos dos workflows 10_1 e 30_1, com o protocolo congelado. Compare somente contextos iguais; tempos de gerenciamento variam entre hosts. Não precisa executar a campanha completa.
 
-## 3. Sua contribuição
-
-1. Desenhe dois DAGs pequenos (uma cadeia e uma ramificação); marque contrações legais e explique a condição de elegibilidade.
-2. Escolha em examples.csv um ganho e uma perda ou empate. Identifique os grupos e dispositivos, recalcule o ganho usando os ticks e explique o que ficou constante.
-3. Compare os tamanhos da campanha completa usando by_size.csv. Uma diferença pequena não prova efeito relevante; quantifique os casos acima de 1% e abaixo de -1%.
-4. Escreva 300–500 palavras respondendo à pergunta, incluindo uma limitação e uma hipótese de explicação. Não atribua automaticamente ganhos a overhead de invocação: ele não é modelado no KIOS. Pares compartilham workflows, não são observações independentes.
-
-Entrega: desenho, tabela de dois casos, gráfico, análise própria e pasta de reprodução (ou registro de eventual impedimento).
+Leitura complementar: Costless (https://doi.org/10.1109/SEC.2018.00029) e Fusionize (https://arxiv.org/abs/2204.11533). Envie respostas, parágrafo, figuras, CSVs e registro de eventual uso de IA privadamente. O objetivo é aprender a explicar os resultados, não encontrar uma conclusão positiva.

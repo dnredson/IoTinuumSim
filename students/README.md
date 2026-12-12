@@ -2,7 +2,7 @@
 
 **Pergunta central:** Em que condições a otimização conjunta do agrupamento de funções e da alocação de serviços no continuum IoT oferece ganhos de latência que justificam o custo computacional da decisão?
 
-Três atividades independentes, 2–4 horas iniciais de dedicação sugerida, com prazo combinado na reunião. O objetivo é compreender, reproduzir e interpretar evidências, não implementar outro algoritmo nem obter um resultado positivo a qualquer custo. Não são necessárias GPU, máquinas remotas ou Docker.
+Três aulas práticas autoguiadas, com prazo combinado na reunião. Comece pelo [guia de conceitos](CONCEPTS.md). O foco é aprender: a campanha científica já foi executada pela coordenação. Reexecutar simulações é um aprofundamento opcional, não pré-requisito da entrega. Não são necessárias GPU, máquinas remotas ou Docker.
 
 ## Preparação (Windows PowerShell)
 
@@ -22,7 +22,7 @@ Linux/macOS: use python3 para criar a venv e .venv/bin/python nos comandos segui
 A coordenação entregará privadamente os ZIPs originais, sem extrair, numa pasta local study_outputs/student_inputs:
 - IoTinuumSim_v3_e.zip (E1 e E2) — necessário para agrupamento/alocação; complementar para IA.
 - IoTinuumSim_v3_e3.zip (E3) — necessário para IA.
-- SyntheticWorkflows.zip (dataset KIOS original, DOI 10.5281/zenodo.10978009) — necessário somente para reprodução. Pode ser obtido na página original https://zenodo.org/records/10978009; mantenha o ZIP original. O importador verifica SHA-256. Não confundir com os ZIPs de resultados.
+- SyntheticWorkflows.zip (dataset KIOS original, DOI 10.5281/zenodo.10978009) — necessário para gerar DAGs reais e para reprodução opcional. Pode ser obtido na página original https://zenodo.org/records/10978009; mantenha o ZIP original. O importador verifica SHA-256. Não confundir com os ZIPs de resultados.
 
 Não há dados brutos no GitHub. Os scripts também aceitam diretórios extraídos. Todos os destinos devem ser vazios; use um nome novo ao repetir. Não publicar dados, resultados, anotações ou nomes de autores no repositório público. Enviar resultados e textos à coordenação privadamente.
 
@@ -32,6 +32,6 @@ Não há dados brutos no GitHub. Os scripts também aceitam diretórios extraíd
 - [Alocação e custo da decisão](PLACEMENT.md) — script students.nicolas.
 - [IA e seleção de estratégia](LEARNING.md) — script students.ana.
 
-O primeiro comando de análise usa a campanha completa existente. A reprodução é um recorte, não uma nova avaliação confirmatória. Os tempos podem variar entre computadores; não substituir os valores oficiais pelos tempos locais. Cada aluno deve interpretar os dados e redigir a própria análise. O roteiro não fornece uma conclusão pronta. Referências: [escopo](../certified/WGRS_SCOPE.md), [protocolo E](../certified/GATE_E.md), [protocolo E3](../certified/GATE_E3.md) e [literatura](../certified/WGRS_RELATED_WORK.md).
+O primeiro comando de análise usa a campanha completa existente. A reprodução é um recorte, não uma nova avaliação confirmatória. Os tempos podem variar entre computadores; não substituir os valores oficiais pelos tempos locais. Cada aluno deve interpretar os dados e redigir a própria análise. Os roteiros ensinam com exemplos resolvidos e pedem uma pequena interpretação própria. Referências: [escopo](../certified/WGRS_SCOPE.md), [protocolo E](../certified/GATE_E.md), [protocolo E3](../certified/GATE_E3.md) e [literatura](../certified/WGRS_RELATED_WORK.md).
 
-Entrega: comandos, commit, provenance.json, CSVs/gráficos, relatório de 300–500 palavras com hipótese, método, evidências numéricas, interpretação e limitações. Identifique contribuições e fontes. A autoria depende da contribuição intelectual efetiva, revisão e aprovação do texto final. Nenhuma conclusão favorável à hipótese é exigida.
+Entrega: comandos, commit, provenance.json, CSVs/gráficos, respostas curtas aos exercícios, duas evidências (tabela ou figura) e um parágrafo de 150–250 palavras, com observação, hipótese e limitação. Reprodução opcional. Pode usar IA como tutora e apoio de redação, conforme regras institucionais, com conferência dos dados e declaração de uso. Identifique contribuições e fontes. A autoria depende da contribuição intelectual efetiva, revisão e aprovação do texto final. Nenhuma conclusão favorável à hipótese é exigida.

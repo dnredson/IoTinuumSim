@@ -103,3 +103,7 @@ E3 completed locally and reviewed; learned strategies did not consistently outpe
 ## WGRS student tutorials
 
 Added independent Portuguese tutorials and read-only analysis scripts for matched grouping (E1), joint decision trade-off (E1), and learned assistance (E2/E3), with controlled subset reproduction and provenance. See students/README.md. Existing frozen scientific implementations and manuscript unchanged; raw inputs shared privately. Local execution of the new student wrappers remains to be verified. Student contribution is interpretation and reproduction, not nominal attribution.
+
+## WGRS teaching-first revision
+
+Replaced student tasks with guided lessons: concepts, solved examples, archived-result interpretation, short written discussion, optional subset reproduction. Added DAG/assignment visualization from pinned KIOS source and recorded E1 candidates, plus E3 label distribution and decision tree reconstruction from archived training labels and selected depth. Original models and scientific protocol remain unchanged. Tree reconstruction is not the original serialized model. Students may use AI as tutoring/writing aid subject to institutional rules and disclosure; require understanding, evidence checking and substantive contribution. No public raw results. New visualization scripts need local execution verification; manuscript/slides unchanged.

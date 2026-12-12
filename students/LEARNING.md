@@ -1,34 +1,51 @@
-# Atividade 3 — IA para gerenciamento adaptativo
+# Aula prática 3 — IA para ajudar a decidir
 
-**Pergunta:** a IA acrescenta benefício suficiente à busca matemática para justificar seu custo?
+**Objetivo:** compreender como a IA aprende a escolher estratégias e como avaliamos se ela realmente ajudou. Não é necessário criar outro modelo.
 
-No E2, Random Forest sugere um primeiro candidato. No E3, uma árvore ou floresta escolhe qual conjunto investigar. O certificado depende dos limites matemáticos, nunca de uma previsão. A garantia vale apenas para o conjunto escolhido.
+## Passo 0 — Preparação
 
-Leia Rice (https://doi.org/10.1016/S0065-2458(08)60520-3), sobre seleção de algoritmos, e [Gate E3](../certified/GATE_E3.md). Explique por que acurácia de classificação e qualidade/custo de decisão não são a mesma métrica.
+Leia [CONCEPTS.md](CONCEPTS.md), sobretudo as seções 4–7, e siga o [tutorial geral](README.md).
 
-## 1. Analisar resultados existentes
+## Passo 1 — Entenda a tarefa
+
+Temos dois problemas de aprendizado. E2 sugere qual candidato simular primeiro. E3 decide se devemos investigar apenas alocação ou agrupamento e alocação. Em E3, as features incluem o número de funções, arestas, proporção de cadeias agrupáveis, capacidades e carga. O rótulo vem dos resultados das duas estratégias (menor J=L+T). No treino mostramos exemplos; na validação escolhemos a configuração do modelo; no teste avaliamos sem mudar a escolha.
+
+Exemplo resolvido: dez exemplos de validação, todos com rótulo "conjunta". Uma regra que sempre escolhe conjunta acerta 10/10. Isso não demonstra que sabe reconhecer quando apenas alocar seria melhor. Este exemplo é hipotético. Vamos verificar a distribuição real.
+
+## Passo 2 — Veja os dados, a árvore e o DAG
+
+```powershell
+.\.venv\Scripts\python.exe -m students.learning_visual --results study_outputs/student_inputs/IoTinuumSim_v3_e3.zip --out study_outputs/ana_figuras
+.\.venv\Scripts\python.exe -m students.visual --mode e3 --archive study_outputs/student_inputs/SyntheticWorkflows.zip --results study_outputs/student_inputs/IoTinuumSim_v3_e3.zip --out study_outputs/ana_dag
+```
+
+Abra label_balance.png. Compare a quantidade de exemplos de cada classe. Abra decision_tree.png: cada caixa interna tem uma pergunta (feature e limiar); esquerda significa verdadeiro, direita falso; as folhas mostram a classe prevista. A árvore foi reconstruída com os rótulos de treino arquivados e a profundidade escolhida na validação original. tree_reconstruction.csv confronta as escolhas com as arquivadas. Versões de biblioteca podem alterar a reconstrução; não use essa figura como prova de identidade do modelo original. O DAG em dag_teste.png mostra uma aplicação original de teste, não uma predição da árvore.
+
+## Passo 3 — Compare os métodos
 
 ```powershell
 .\.venv\Scripts\python.exe -m students.ana --results study_outputs/student_inputs/IoTinuumSim_v3_e3.zip --e2 study_outputs/student_inputs/IoTinuumSim_v3_e.zip --out study_outputs/ana_analysis
 ```
 
-Abra label_balance.csv, methods.csv, choices_by_graph.csv, quality.png, management.png e e2_budget.csv. O script confere que grafos de treino, validação e teste não se sobrepõem; os métodos usam cinco grafos de teste com múltiplos contextos. Regret da união é calculado usando os ótimos armazenados dos dois conjuntos; não é garantia online. O custo de seleção está incluído no tempo total.
+Abra quality.png e management.png. Menor é melhor em ambos, mas são medidas diferentes. Em methods.csv há regret, tempo de seleção, tempo total e simulações. Em choices_by_graph.csv, distinct_choices=1 significa que o método escolheu a mesma estratégia em todos os contextos daquele grafo.
 
-## 2. Reprodução curta
+Exemplo resolvido: se o melhor candidato de ambos os conjuntos vale 100 ms e o melhor da estratégia escolhida vale 110 ms, regret da união=10%. Se o limite inferior do conjunto escolhido também é 110 ms, a busca é exata naquele conjunto, embora o regret da união não seja zero. A IA pode escolher o conjunto errado sem invalidar a garantia local.
+
+Em e2_budget.csv, budget indica quantas avaliações podemos executar. certificate_pct é a porcentagem de buscas que atingem a tolerância de 5%; mean_regret_pct compara a escolha com o ótimo conhecido offline. Não são a mesma métrica (veja o exemplo de gap em CONCEPTS.md).
+
+## Passo 4 — Registre o que aprendeu
+
+1. Conte os rótulos de treino e validação em label_balance.csv. Se uma regra sempre escolhesse conjunta, quantos casos de validação acertaria?
+2. Compare random_forest e always_joint em methods.csv. Qual apresentou menor regret, menor tempo e menos simulações? Escreva os números, mesmo se cada métrica favorecer um método diferente.
+3. Escolha um grafo em choices_by_graph.csv e explique o que distinct_choices mostra. Em e2_budget.csv, escolha progressive e compare regret e taxa de certificado nos budgets 1 e 5.
+
+Escreva 150–250 palavras: qual era o objetivo da IA, o que os números mostram, uma hipótese para explicar o resultado e uma limitação. Não é necessário encontrar uma nova feature nem melhorar a IA. Cinco grafos de teste não permitem concluir que toda IA é inferior. A coordenação integrará a análise após sua revisão.
+
+## Passo 5 — Reprodução opcional
 
 ```powershell
 .\.venv\Scripts\python.exe -m certified.gate_e3 --quick --archive study_outputs/student_inputs/SyntheticWorkflows.zip --out study_outputs/ana_repro
 .\.venv\Scripts\python.exe -m students.ana --results study_outputs/ana_repro --out study_outputs/ana_repro_analysis
 ```
 
-A campanha rápida reduz grafos de treino e contextos, cap32 e 12 árvores. É uma verificação de funcionamento, não reprodução numérica da campanha completa com cap128/24 árvores. O treinamento é CPU. Não altere features, hiperparâmetros, splits nem escolha métodos com base no teste. Nenhuma obrigação de melhorar a IA.
-
-## 3. Sua contribuição
-
-1. Compare a distribuição dos rótulos em treino e validação. Por que uma validação com pouca diversidade pode não distinguir bem modelos?
-2. Compare Decision Tree e Random Forest contra as duas estratégias fixas, com regret, tempo e simulações. Identifique uma decisão favorável e uma desfavorável usando per_context.csv.
-3. Verifique se choices_by_graph.csv mostra escolhas diferentes para contextos do mesmo grafo. Diferencie associação observada de explicação causal.
-4. No E2, compare regret e taxa de certificação após uma e cinco avaliações. Por que uma boa solução pode ainda não ter certificado de 5%?
-5. Escreva 300–500 palavras interpretando os resultados, inclusive negativos. Sugira um atributo disponível antes da otimização ou uma estratégia futura de coleta de dados, sem alterar o protocolo congelado.
-
-Entrega: dois gráficos, tabela, texto próprio e reprodução (ou registro de impedimento). Cinco grafos de teste e corpus previamente explorado não sustentam uma conclusão geral sobre inferioridade da IA.
+Este piloto usa menos contextos, cap32 e 12 árvores. Serve para aprender como treinar e testar, não reproduz numericamente a campanha completa. Não ajuste modelos com dados de teste. Leitura complementar: Rice (https://doi.org/10.1016/S0065-2458(08)60520-3) e [Gate E3](../certified/GATE_E3.md). Envie respostas, parágrafo, figuras, CSVs e declaração de eventual uso de IA privadamente.
