@@ -107,3 +107,7 @@ Added independent Portuguese tutorials and read-only analysis scripts for matche
 ## WGRS teaching-first revision
 
 Replaced student tasks with guided lessons: concepts, solved examples, archived-result interpretation, short written discussion, optional subset reproduction. Added DAG/assignment visualization from pinned KIOS source and recorded E1 candidates, plus E3 label distribution and decision tree reconstruction from archived training labels and selected depth. Original models and scientific protocol remain unchanged. Tree reconstruction is not the original serialized model. Students may use AI as tutoring/writing aid subject to institutional rules and disclosure; require understanding, evidence checking and substantive contribution. No public raw results. New visualization scripts need local execution verification; manuscript/slides unchanged.
+
+## Student delivery acceptance
+
+Added students.prepare for exact archive validation, automatic input discovery, six required tutorial commands, output checks and private packages with source snapshot, direct dependency versions and precomputed fallback. Fixed E1 allocation-loss example selection to use the smallest size with a loss. See students/RELEASE.md. Automated local execution and manual inspection remain pending; no scientific code changes or public raw data.

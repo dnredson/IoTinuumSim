@@ -20,7 +20,7 @@ def read(path,name):
         if len(matches)!=1:raise ValueError(f"{path}: expected one {name}, got {len(matches)}")
         return matches[0].read_text(encoding="utf-8-sig")
     with zipfile.ZipFile(path) as z:
-        names=[n for n in z.namelist() if n.rsplit("/",1)[-1]==name]
+        names=[n for n in z.namelist() if n.replace("\\","/").rsplit("/",1)[-1]==name]
         if len(names)!=1:raise ValueError(f"{path}: expected one {name}, got {len(names)}")
         return z.read(names[0]).decode("utf-8-sig")
 def rows(path,name):return list(csv.DictReader(io.StringIO(read(path,name))))
@@ -32,7 +32,10 @@ def outdir(path):
     path=Path(path)
     if path.exists() and any(path.iterdir()):raise ValueError("Use an empty output directory")
     path.mkdir(parents=True,exist_ok=True);return path
-def git():return subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+def git():
+    snapshot=Path(__file__).resolve().parent.parent/"STUDENT_SOURCE_COMMIT.txt"
+    if snapshot.is_file():return snapshot.read_text(encoding="utf-8").strip()
+    return subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
 def provenance(out,**sources):
     result={"analysis_commit":git(),"sources":{}}
     for name,path in sources.items():

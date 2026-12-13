@@ -21,17 +21,20 @@ def layout(n,edges):
     return {v:(d,-(i-(len(vs)-1)/2)*1.25) for d,vs in layers.items() for i,v in enumerate(vs)}
 def draw(ax,labels,edges,devices,title):
     pos=layout(len(labels),edges)
+    spacing=max(1.,max(s.count("\n")+1 for s in labels)/2)
+    pos={v:(x,y*spacing) for v,(x,y) in pos.items()}
     for u,v in edges:
         x,y=pos[u];xx,yy=pos[v]
         ax.annotate("",xy=(xx-.34,yy),xytext=(x+.34,y),
             arrowprops=dict(arrowstyle="->",color="#666666",lw=.85,shrinkA=0,shrinkB=0))
     for i,label in enumerate(labels):
         x,y=pos[i];color="#eeeeee" if devices is None else COLORS[devices[i]]
-        ax.add_patch(FancyBboxPatch((x-.34,y-.42),.68,.84,boxstyle="round,pad=0.025",
+        height=.84*max(1.,(label.count("\n")+1)/2)
+        ax.add_patch(FancyBboxPatch((x-.34,y-height/2),.68,height,boxstyle="round,pad=0.025",
             facecolor=color,edgecolor="#555555",lw=.8,zorder=3))
         ax.text(x,y,label,ha="center",va="center",fontsize=8,zorder=4)
     ax.set_xlim(min(x for x,y in pos.values())-.6,max(x for x,y in pos.values())+.6)
-    ax.set_ylim(min(y for x,y in pos.values())-.8,max(y for x,y in pos.values())+.8)
+    ax.set_ylim(min(y for x,y in pos.values())-.8*spacing,max(y for x,y in pos.values())+.8*spacing)
     ax.set_title(title,fontsize=12);ax.axis("off")
 def original(w):
     return [f"F{i+1}" for i in range(w.n)],[(u,v) for u,v,d in w.edges]
@@ -51,7 +54,7 @@ def comparison(w,a,b,title,out,name,matched=False):
     bl,be,bd,bm=assigned(w,b)
     if matched:
         al,ae=original(w);ad=bm
-    fig,axs=plt.subplots(2,1,figsize=(max(11,w.n*.42),10))
+    fig,axs=plt.subplots(2,1,figsize=(max(11,w.n*.42),max(10,2+2*max(s.count("\n")+1 for s in al+bl))))
     draw(axs[0],al,ae,ad,"Antes: funções separadas, mesma alocação" if matched else "Apenas alocação")
     draw(axs[1],bl,be,bd,"Depois: serviços agrupados" if matched else "Otimização conjunta")
     fig.suptitle(title);legend(fig)
@@ -84,12 +87,11 @@ def e1_figures(source,ws,out):
     for label,sign in (("melhora",1),("piora",-1)):
         possible=[]
         for r in contexts:
-            if int(r["functions"])!=10:continue
-            a,b=int(r["placement_only_best_ticks"]),int(r["joint_best_ticks"])
+                a,b=int(r["placement_only_best_ticks"]),int(r["joint_best_ticks"])
             gain=100*(a-b)/a
             if gain*sign>0:possible.append((abs(gain),r,gain))
         if not possible:continue
-        _,r,gain=max(possible,key=lambda v:v[0]);ctx=key(r);n=int(r["batch"])
+        _,r,gain=min(possible,key=lambda v:(int(v[1]["functions"]),-v[0],key(v[1])));ctx=key(r);n=int(r["batch"])
         a,b=(min(plans[ctx,arm],key=lambda x:(int(x["actual_ticks"]),int(x["candidate"]))) for arm in ("placement_only","joint"))
         ta,tb=(median(float(t["total_ms"]) for t in times[ctx,arm]) for arm in ("placement_only","joint"))
         la,lb=int(a["actual_ticks"])/(1000*n),int(b["actual_ticks"])/(1000*n)
@@ -102,7 +104,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--archive",type=Path,required=True);p.add_argument("--results",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True);p.add_argument("--mode",choices=("e1","e3"),default="e1")
-    a=p.parse_args();out=outdir(a.out);ws={w.name:w for w in k.load(a.archive)}
+    a=p.parse_args()
+    for path in (a.archive,a.results):
+        if not path.exists():p.error(f"Arquivo ausente: {path}. Consulte students/README.md.")
+    ws={w.name:w for w in k.load(a.archive)};out=outdir(a.out)
     provenance(out,results=a.results)
     if a.mode=="e1":e1_figures(a.results,ws,out)
     else:

@@ -4,9 +4,15 @@
 
 Três aulas práticas autoguiadas, com prazo combinado na reunião. Comece pelo [guia de conceitos](CONCEPTS.md). O foco é aprender: a campanha científica já foi executada pela coordenação. Reexecutar simulações é um aprofundamento opcional, não pré-requisito da entrega. Não são necessárias GPU, máquinas remotas ou Docker.
 
+## Se recebeu o pacote individual
+
+Extraia o ZIP inteiro e abra COMECE_AQUI.txt. Código, dados e resultados pré-gerados estão incluídos. Você pode estudar sem Python. Para executar, use um novo nome de --out (acrescente _local); os destinos originais contêm os resultados da coordenação. A reprodução opcional de simulações requer clone Git no commit do pacote. Se recebeu apenas o link GitHub, siga a preparação abaixo.
+
+Coordenação: [homologação e geração de pacotes](RELEASE.md).
+
 ## Preparação (Windows PowerShell)
 
-Na pasta de trabalho:
+Na pasta de trabalho (se ainda não recebeu o pacote com código):
 ```powershell
 git clone https://github.com/dnredson/IoTinuumSim.git
 cd IoTinuumSim
@@ -34,4 +40,4 @@ Não há dados brutos no GitHub. Os scripts também aceitam diretórios extraíd
 
 O primeiro comando de análise usa a campanha completa existente. A reprodução é um recorte, não uma nova avaliação confirmatória. Os tempos podem variar entre computadores; não substituir os valores oficiais pelos tempos locais. Cada aluno deve interpretar os dados e redigir a própria análise. Os roteiros ensinam com exemplos resolvidos e pedem uma pequena interpretação própria. Referências: [escopo](../certified/WGRS_SCOPE.md), [protocolo E](../certified/GATE_E.md), [protocolo E3](../certified/GATE_E3.md) e [literatura](../certified/WGRS_RELATED_WORK.md).
 
-Entrega: comandos, commit, provenance.json, CSVs/gráficos, respostas curtas aos exercícios, duas evidências (tabela ou figura) e um parágrafo de 150–250 palavras, com observação, hipótese e limitação. Reprodução opcional. Pode usar IA como tutora e apoio de redação, conforme regras institucionais, com conferência dos dados e declaração de uso. Identifique contribuições e fontes. A autoria depende da contribuição intelectual efetiva, revisão e aprovação do texto final. Nenhuma conclusão favorável à hipótese é exigida.
+Entrega: comandos executados (ou registro do uso dos materiais pré-gerados), commit, provenance.json, CSVs/gráficos, respostas curtas aos exercícios, duas evidências (tabela ou figura) e um parágrafo de 150–250 palavras, com observação, hipótese e limitação. Reprodução opcional. Pode usar IA como tutora e apoio de redação, conforme regras institucionais, com conferência dos dados e declaração de uso. Identifique contribuições e fontes. A autoria depende da contribuição intelectual efetiva, revisão e aprovação do texto final. Nenhuma conclusão favorável à hipótese é exigida.
