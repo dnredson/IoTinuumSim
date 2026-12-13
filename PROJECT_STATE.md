@@ -111,3 +111,7 @@ Replaced student tasks with guided lessons: concepts, solved examples, archived-
 ## Student delivery acceptance
 
 Added students.prepare for exact archive validation, automatic input discovery, six required tutorial commands, output checks and private packages with source snapshot, direct dependency versions and precomputed fallback. Fixed E1 allocation-loss example selection to use the smallest size with a loss. See students/RELEASE.md. Automated local execution and manual inspection remain pending; no scientific code changes or public raw data.
+
+### Student release hotfix
+
+First local acceptance confirmed all three original ZIPs by SHA-256, CRC and KIOS schema, then stopped at an IndentationError in students.visual introduced by removal of the size filter. Corrected the affected loop indentation and added compilation of all student modules to preparation preflight. Actual full release and visual review remain pending. No scientific code changes.

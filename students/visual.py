@@ -87,7 +87,7 @@ def e1_figures(source,ws,out):
     for label,sign in (("melhora",1),("piora",-1)):
         possible=[]
         for r in contexts:
-                a,b=int(r["placement_only_best_ticks"]),int(r["joint_best_ticks"])
+            a,b=int(r["placement_only_best_ticks"]),int(r["joint_best_ticks"])
             gain=100*(a-b)/a
             if gain*sign>0:possible.append((abs(gain),r,gain))
         if not possible:continue

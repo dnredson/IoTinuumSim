@@ -124,6 +124,9 @@ def main():
     if Path.cwd().resolve()!=ROOT:p.error("Execute na raiz do repositório.")
     if not __debug__:p.error("Não use python -O.")
     try:
+        # Compile every lesson module before starting a release.
+        for path in sorted((ROOT/"students").glob("*.py")):
+            compile(path.read_bytes(),str(path),"exec")
         inputs=check_inputs(a.inputs.resolve(),dict(zip(INPUTS,(a.kios,a.e1,a.e3))))
         print("Três ZIPs originais conferidos (SHA-256, CRC e esquema KIOS).",flush=True)
         if a.check_only:return
@@ -150,6 +153,6 @@ def main():
             manual_review_pending=["visual inspection of PNGs","clean environment installation and package extraction","tutorial walkthrough"])
         (out/"acceptance.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
         print("\nPASS_AUTOMATED:",out,"\nLeia acceptance.json; revisão manual ainda necessária.",flush=True)
-    except (ValueError,OSError,RuntimeError,AssertionError,zipfile.BadZipFile,subprocess.CalledProcessError) as exc:
+    except (SyntaxError,ValueError,OSError,RuntimeError,AssertionError,zipfile.BadZipFile,subprocess.CalledProcessError) as exc:
         p.exit(1,f"\nFALHA: {exc}\nNão distribuir sem acceptance.json PASS_AUTOMATED e revisão manual.\n")
 if __name__=="__main__":main()
