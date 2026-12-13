@@ -86,7 +86,7 @@ def package(out,inputs,head,versions):
                     if not item.is_dir():z.writestr(item.filename,src.read(item))
             z.writestr("STUDENT_SOURCE_COMMIT.txt",head+"\n")
             z.writestr("requirements-validated.txt",lock)
-            z.writestr("COMECE_AQUI.txt",f"""WGRS - aula prática: {role}
+            z.writestr("COMECE_AQUI.txt",f"""WGRS - experimento guiado: {role}
 
 1. Extraia TODO o ZIP em uma pasta nova. Não execute dentro do ZIP.
 2. Abra students/CONCEPTS.md e students/{lesson}.
@@ -99,7 +99,8 @@ def package(out,inputs,head,versions):
    (por exemplo acrescente _local) nos comandos do tutorial.
 5. Reproduzir simulações é opcional; use um clone Git no commit indicado
    em STUDENT_SOURCE_COMMIT.txt e copie os ZIPs de entrada.
-6. Entregue respostas e parágrafo, cite os dados e declare eventual auxílio de IA.
+6. Entregue três respostas curtas, uma figura e um texto de 100–150 palavras.
+   Declare eventual auxílio de IA. Não é necessário calcular métricas ou abrir CSVs.
    Se Python falhar, use os resultados pré-gerados e informe o impedimento.
 7. Material privado: não publique ZIPs, dados ou resultados.
 

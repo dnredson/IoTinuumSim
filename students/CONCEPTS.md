@@ -1,4 +1,6 @@
-# Antes de começar: uma aula rápida sobre o problema
+# Antes de começar: conceitos dos experimentos
+
+Não é necessário memorizar fórmulas. Use este material como consulta para interpretar as figuras. Os exemplos numéricos são explicativos; os cálculos manuais são opcionais.
 
 ## 1. A aplicação
 Imagine um sensor que coleta uma imagem, filtra o ruído, detecta um objeto e gera um alerta. Cada etapa é uma função. Um workflow é o conjunto dessas funções com suas dependências. Um DAG (grafo direcionado acíclico) tem setas que indicam dependências, sem caminhos que retornem ao ponto inicial.

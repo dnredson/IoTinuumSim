@@ -2,7 +2,7 @@
 
 **Pergunta central:** Em que condições a otimização conjunta do agrupamento de funções e da alocação de serviços no continuum IoT oferece ganhos de latência que justificam o custo computacional da decisão?
 
-Três aulas práticas autoguiadas, com prazo combinado na reunião. Comece pelo [guia de conceitos](CONCEPTS.md). O foco é aprender: a campanha científica já foi executada pela coordenação. Reexecutar simulações é um aprofundamento opcional, não pré-requisito da entrega. Não são necessárias GPU, máquinas remotas ou Docker.
+Três experimentos guiados, com prazo combinado na reunião. Comece pelo [guia de conceitos](CONCEPTS.md). O foco é aprender: a campanha científica já foi executada pela coordenação. Reexecutar simulações é um aprofundamento opcional, não pré-requisito da entrega. Não são necessárias GPU, máquinas remotas ou Docker.
 
 ## Se recebeu o pacote individual
 
@@ -32,7 +32,7 @@ A coordenação entregará privadamente os ZIPs originais, sem extrair, numa pas
 
 Não há dados brutos no GitHub. Os scripts também aceitam diretórios extraídos. Todos os destinos devem ser vazios; use um nome novo ao repetir. Não publicar dados, resultados, anotações ou nomes de autores no repositório público. Enviar resultados e textos à coordenação privadamente.
 
-## Escolha sua atividade
+## Escolha seu experimento
 
 - [Agrupamento de funções](GROUPING.md) — script students.gabriel.
 - [Alocação e custo da decisão](PLACEMENT.md) — script students.nicolas.
@@ -40,4 +40,4 @@ Não há dados brutos no GitHub. Os scripts também aceitam diretórios extraíd
 
 O primeiro comando de análise usa a campanha completa existente. A reprodução é um recorte, não uma nova avaliação confirmatória. Os tempos podem variar entre computadores; não substituir os valores oficiais pelos tempos locais. Cada aluno deve interpretar os dados e redigir a própria análise. Os roteiros ensinam com exemplos resolvidos e pedem uma pequena interpretação própria. Referências: [escopo](../certified/WGRS_SCOPE.md), [protocolo E](../certified/GATE_E.md), [protocolo E3](../certified/GATE_E3.md) e [literatura](../certified/WGRS_RELATED_WORK.md).
 
-Entrega: comandos executados (ou registro do uso dos materiais pré-gerados), commit, provenance.json, CSVs/gráficos, respostas curtas aos exercícios, duas evidências (tabela ou figura) e um parágrafo de 150–250 palavras, com observação, hipótese e limitação. Reprodução opcional. Pode usar IA como tutora e apoio de redação, conforme regras institucionais, com conferência dos dados e declaração de uso. Identifique contribuições e fontes. A autoria depende da contribuição intelectual efetiva, revisão e aprovação do texto final. Nenhuma conclusão favorável à hipótese é exigida.
+Entrega: três respostas breves, uma figura ou gráfico escolhido e um texto de aproximadamente 100–150 palavras que aproveite essas respostas. Informe se utilizou os resultados pré-gerados ou executou os comandos. Não é necessário abrir CSVs, recalcular métricas, programar ou repetir simulações. As fórmulas, tabelas detalhadas e reproduções permanecem como aprofundamento opcional. Pode usar IA como tutora e apoio de redação, conforme regras institucionais, com conferência dos dados e declaração de uso. Identifique contribuições e fontes. A autoria depende da contribuição intelectual efetiva, revisão e aprovação do texto final. Nenhuma conclusão favorável à hipótese é exigida.

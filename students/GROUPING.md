@@ -1,4 +1,4 @@
-# Aula prática 1 — Agrupamento de funções
+# Experimento 1 — Agrupamento de funções
 
 **Objetivo:** aprender o que é um DAG, como podemos agrupar funções e como avaliar o efeito do agrupamento. Não precisamos implementar um compilador novo.
 
@@ -28,16 +28,19 @@ Abra agrupamento_exemplos.csv para saber qual candidato e contexto geraram cada 
 .\.venv\Scripts\python.exe -m students.gabriel analyze --results study_outputs/student_inputs/IoTinuumSim_v3_e.zip --out study_outputs/gabriel_analysis
 ```
 
-Abra grouping_effect.png e by_size.csv. O gráfico mostra a fração de pares com ganho, empate e perda, não o tamanho dos ganhos. Por isso há colunas gain_gt_1pct e loss_gt_1pct. A tabela matched_pairs.csv guarda as comparações individuais. Cada par mantém os dispositivos das funções constantes. Os pares não são aplicações independentes.
+Abra grouping_effect.png. Cada barra representa um tamanho de aplicação. A legenda indica as comparações que melhoraram, empataram ou pioraram. O gráfico mostra a frequência desses resultados, não a magnitude dos ganhos. Cada par mantém os dispositivos das funções constantes. As tabelas by_size.csv e matched_pairs.csv guardam os números para consulta opcional; não é necessário calcular nada manualmente.
 
-## Passo 4 — Registre sua interpretação
+## Passo 4 — Observações do experimento
 
-Responda com frases curtas:
-1. Em uma figura, quantas funções existiam e quantos serviços restaram? Cite duas funções que foram agrupadas. Elas mudaram de dispositivo?
-2. Escolha o caso de melhora ou piora. Use o CSV da figura para converter os ticks em latência média e calcular o ganho. Compare com gain_pct.
-3. Em by_size.csv, encontre um tamanho com melhora e piora. Quantas comparações ultrapassam 1% de ganho ou perda? Qual cuidado devemos ter com diferenças muito pequenas?
+Abra as figuras e responda em uma ou duas frases por pergunta:
 
-Depois escreva um parágrafo de 150–250 palavras: o que foi comparado, o que você observou com números, uma explicação possível e uma limitação. Não conclua que houve economia de rede quando os dispositivos não mudaram. A coordenação integrará a análise ao artigo depois da sua revisão.
+1. Observando as figuras antes e depois do agrupamento, o que mudou na organização da aplicação? (Dica: observe as caixas.)
+2. Olhando o gráfico grouping_effect.png, agrupar funções sempre melhorou a latência? (Dica: observe as cores da legenda.)
+3. Por que você acha que juntar funções em um serviço pode ser interessante para uma aplicação? Pense no exemplo do Passo 1. Pode levantar uma hipótese, não é preciso provar.
+
+**Entrega:** escolha uma figura que chamou sua atenção e escreva um pequeno texto de aproximadamente 100–150 palavras, contando o objetivo do experimento, o que você observou e o que aprendeu. Você pode aproveitar as respostas acima no texto. Não é necessário contar nós, converter ticks, recalcular porcentagens, programar ou abrir CSVs. Se citar um número, confira-o na figura ou tabela. Lembre-se de que é uma simulação, e não uma medição de um compilador real.
+
+Modelo para começar (complete com suas observações): "Neste experimento, investigamos o agrupamento de funções de uma aplicação. A figura ... mostra ... . No gráfico, observei ... . Isso sugere que ... . Uma limitação do estudo é ... ."
 
 ## Passo 5 — Se quiser aprofundar: reprodução opcional
 
@@ -48,4 +51,4 @@ Depois escreva um parágrafo de 150–250 palavras: o que foi comparado, o que v
 
 Reexecuta 8 contextos dos workflows 10_1 e 30_1, com o protocolo congelado. Compare somente contextos iguais; tempos de gerenciamento variam entre hosts. Não precisa executar a campanha completa.
 
-Leitura complementar: Costless (https://doi.org/10.1109/SEC.2018.00029) e Fusionize (https://arxiv.org/abs/2204.11533). Envie respostas, parágrafo, figuras, CSVs e registro de eventual uso de IA privadamente. O objetivo é aprender a explicar os resultados, não encontrar uma conclusão positiva.
+Leitura complementar: Costless (https://doi.org/10.1109/SEC.2018.00029) e Fusionize (https://arxiv.org/abs/2204.11533). Envie as três respostas, o pequeno texto e a figura escolhida, com declaração de eventual uso de IA, privadamente. O objetivo é aprender a explicar os resultados, não encontrar uma conclusão positiva.

@@ -115,3 +115,7 @@ Added students.prepare for exact archive validation, automatic input discovery, 
 ### Student release hotfix
 
 First local acceptance confirmed all three original ZIPs by SHA-256, CRC and KIOS schema, then stopped at an IndentationError in students.visual introduced by removal of the size filter. Corrected the affected loop indentation and added compilation of all student modules to preparation preflight. Actual full release and visual review remain pending. No scientific code changes.
+
+### Simplified student experiments
+
+Renamed teaching materials as guided experiments, simplified each to three short visual/conceptual observations and a 100–150 word discussion using one figure. Manual calculations, CSV inspection, advanced metrics and simulation reproduction are optional. Aligned README, concept guide, package instructions and release checklist. No changes to scientific scripts or numerical acceptance criteria. Regenerate private packages after this documentation revision; local acceptance remains pending.
