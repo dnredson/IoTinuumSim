@@ -11,3 +11,7 @@ Os tutoriais v2 permanecem válidos para formação, mas são exploratórios. As
 ## Atualização WGRS — 2026-12-12
 
 Para a reunião, utilizar os novos [tutoriais e scripts](../students/README.md). As atividades históricas acima permanecem disponíveis como formação opcional. A coordenação entrega os ZIPs privadamente. Não iniciar novos algoritmos ou modificar o protocolo congelado. As atividades atuais substituem as antigas como prioridade.
+
+### Orientação vigente para os experimentos WGRS
+
+Os roteiros atuais de students/ substituem os exercícios anteriores. Cada participante recebe a descrição detalhada da investigação, scripts, dados e figuras, e elabora livremente uma breve discussão dos resultados com evidências. Não há questionário ou conclusão predefinida. A reprodução de simulações é opcional; a análise de resultados e a revisão das contribuições efetivas são centrais.

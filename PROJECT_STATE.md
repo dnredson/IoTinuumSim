@@ -119,3 +119,7 @@ First local acceptance confirmed all three original ZIPs by SHA-256, CRC and KIO
 ### Simplified student experiments
 
 Renamed teaching materials as guided experiments, simplified each to three short visual/conceptual observations and a 100–150 word discussion using one figure. Manual calculations, CSV inspection, advanced metrics and simulation reproduction are optional. Aligned README, concept guide, package instructions and release checklist. No changes to scientific scripts or numerical acceptance criteria. Regenerate private packages after this documentation revision; local acceptance remains pending.
+
+### Student experiment documentation and open discussion
+
+Replaced the simplified questionnaire with detailed experimental documentation (scientific motivation, design, methods, metrics, figure interpretation, limitations) and open-ended written result discussions. Participants choose evidence and interpret it; no required questions, answer key, word quota or predetermined conclusion. Aligned package instructions and acceptance checklist. No scientific algorithm changes or numerical acceptance changes. Regenerate packages at current commit; local execution and manual acceptance remain pending.

@@ -1,6 +1,6 @@
 # Experimento 2 — Alocação e custo da decisão
 
-**Objetivo:** entender quando investir tempo escolhendo um plano pode melhorar a execução da aplicação. Não é necessário implementar uma heurística ou provar os limites.
+**Objetivo científico:** investigar o custo-benefício de otimizar conjuntamente agrupamento e alocação de funções, comparando a latência simulada das aplicações e o tempo computacional necessário para encontrar uma configuração.
 
 ## Passo 0 — Preparação
 
@@ -8,7 +8,7 @@ Leia [CONCEPTS.md](CONCEPTS.md), seções 1–5, e siga o [tutorial geral](READM
 
 ## Passo 1 — Entenda as quatro estratégias
 
-A configuração fixa usa uma alocação inicial. Agrupamento com alocação fixa permite juntar funções sem mudar seus dispositivos. Apenas alocação investiga outras alocações sem agrupar. A otimização conjunta investiga agrupamentos e alocações. Os dois últimos usam o mesmo limite de 128 candidatos, mas conjuntos diferentes. Não há garantia de que o conjunto conjunto contenha o melhor plano do outro.
+A configuração fixa usa uma alocação inicial. Agrupamento com alocação fixa permite juntar funções sem mudar seus dispositivos. Apenas alocação investiga outras alocações sem agrupar. A otimização conjunta investiga agrupamentos e alocações. As duas últimas usam o mesmo limite de 128 candidatos, mas conjuntos diferentes. Não há garantia de que o conjunto da otimização conjunta contenha o melhor plano da alocação isolada.
 
 Exemplo resolvido, hipotético:
 - Apenas alocação: L=100 ms, T=10 ms.
@@ -34,17 +34,19 @@ Abra tradeoff.png. Cada ponto representa um contexto. Acima de zero no eixo vert
 
 As tabelas tradeoff.csv e by_workflow.csv contêm os valores numéricos e os indicadores de contabilização, para aprofundamento opcional. Não é necessário abrir esses arquivos nem calcular índices para a entrega. A mediana de T vem de três repetições, não de três aplicações diferentes.
 
-## Passo 4 — Observações do experimento
+### Metodologia e interpretação
 
-Abra as figuras e responda em uma ou duas frases por pergunta:
+O E1 compara as quatro estratégias em 100 contextos: 25 workflows KIOS, dois intervalos entre chegadas (0,1 e 1 vez a soma dos tempos de execução de referência na Cloud), dois tamanhos de lote (6 e 24), configuração C1 e taxas de rede no ponto médio dos intervalos originais. Um contexto reúne uma aplicação e condições de operação. A infraestrutura possui seis dispositivos heterogêneos; nem toda função pode executar em qualquer dispositivo. A busca gera um conjunto finito de planos elegíveis e procura o que minimiza a latência média simulada. A busca certificada utiliza limites inferiores para evitar simulações desnecessárias, preservando o ótimo do conjunto gerado. Isso não garante o ótimo global entre todas as alocações possíveis.
 
-1. Ao comparar os dois planos em alocacao_melhora.png, você percebe alguma mudança na organização das funções ou nos dispositivos? Descreva o que vê.
-2. No gráfico tradeoff.png, existem pontos abaixo de zero no eixo vertical? O que isso indica? (Dica: releia a explicação do Passo 3.)
-3. Você acha que sempre vale a pena gastar mais tempo procurando um plano? Explique com suas palavras, usando o exemplo do Passo 1.
+Para avaliar custo-benefício, registramos duas medidas distintas: a latência média simulada L, que representa o desempenho da aplicação no modelo, e o tempo de gerenciamento T, medido no computador durante a geração e busca dos planos. T é resumido pela mediana de três repetições técnicas por contexto e estratégia. O gráfico tradeoff.png compara otimização conjunta e alocação isolada. O eixo vertical expressa o ganho percentual de latência em relação à alocação isolada; o horizontal expressa a diferença de tempo de gerenciamento em milissegundos. Pontos acima de zero representam redução de latência, enquanto pontos à esquerda de zero representam redução do custo de decisão. Cada combinação de sinais tem um significado diferente, e as magnitudes também importam. Os DAGs ilustram planos efetivamente encontrados, identificados nas tabelas auxiliares.
 
-**Entrega:** escolha uma figura e escreva aproximadamente 100–150 palavras explicando por que estudamos alocação conjunta, o que você observou e o que aprendeu. Aproveite as respostas acima. Não precisa recalcular ganhos, identificar candidatos individuais, trabalhar com CSV ou demonstrar fórmulas. Se citar números, confira-os na figura ou tabela. Diferencie o tempo de procurar um plano da latência simulada da aplicação.
+O indicador J=L+T (ou L+T/H, para uma convenção de amortização) é uma maneira explícita de contabilizar os dois custos, não uma medição física de tempo ponta a ponta. Os scripts guardam os valores para aprofundamento. Como as estratégias investigam conjuntos diferentes de candidatos, não podemos atribuir toda a diferença observada exclusivamente ao agrupamento.
 
-Modelo para começar: "Neste experimento, comparamos diferentes formas de organizar e alocar funções. A figura ... mostra ... . O gráfico indica que ... . Por isso, considero importante avaliar ... . Uma limitação do estudo é ... ."
+## Passo 4 — Análise e descrição dos resultados
+
+Explore as figuras dos planos e o gráfico de custo-benefício. Descreva os comportamentos que considerar relevantes para compreender quando a otimização conjunta pode ser interessante, incluindo eventualmente situações nas quais os custos e benefícios apontam em direções diferentes. A escolha dos exemplos e a interpretação ficam a seu critério.
+
+**Contribuição solicitada:** produza uma breve discussão dos resultados em texto corrido, acompanhada de uma ou mais figuras escolhidas por você. Aproximadamente um ou dois parágrafos são suficientes, sem tamanho obrigatório. Relacione sua interpretação às evidências disponíveis e distinga o desempenho da aplicação do esforço de encontrar um plano. Se houver uma possível explicação para um comportamento, apresente-a como hipótese. Não é necessário recalcular índices, analisar todos os CSVs ou demonstrar a formulação matemática. Uma dúvida fundamentada ou uma limitação observada também é uma contribuição útil. A coordenação discutirá sua análise e integrará as contribuições efetivas ao manuscrito.
 
 ## Passo 5 — Reprodução opcional
 
@@ -53,4 +55,4 @@ Modelo para começar: "Neste experimento, comparamos diferentes formas de organi
 .\.venv\Scripts\python.exe -m students.nicolas analyze --results study_outputs/nicolas_repro --out study_outputs/nicolas_repro_analysis
 ```
 
-Reexecuta 12 contextos de 10_1, 30_1 e 50_1. Compare latências nos mesmos contextos, não tempos absolutos de computadores diferentes. Leitura complementar: HEFT (https://doi.org/10.1109/71.993206), Costless (https://doi.org/10.1109/SEC.2018.00029) e [escopo](../certified/WGRS_SCOPE.md). Entregue as três respostas, o pequeno texto e a figura escolhida, com declaração de eventual uso de IA, privadamente.
+Reexecuta 12 contextos de 10_1, 30_1 e 50_1. Compare latências nos mesmos contextos, não tempos absolutos de computadores diferentes. Leitura complementar: HEFT (https://doi.org/10.1109/71.993206), Costless (https://doi.org/10.1109/SEC.2018.00029) e [escopo](../certified/WGRS_SCOPE.md). Envie a discussão e as figuras escolhidas privadamente, informando se utilizou os materiais pré-gerados ou executou os scripts e declarando eventual auxílio de IA.

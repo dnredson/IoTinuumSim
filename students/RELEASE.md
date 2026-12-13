@@ -28,7 +28,7 @@ Checagens: 9.304 pares (2.347 ganhos, 6.061 empates, 896 perdas), 100 contextos 
 - Abra todos os PNGs e confira rótulos, setas, cores e legenda. Abra agrupamento_exemplos.csv e alocacao_exemplos.csv: devem conter exemplos positivos e negativos.
 - Extraia os três pacotes em pastas separadas e abra COMECE_AQUI.txt, students/CONCEPTS.md e o tutorial correspondente.
 - Teste instalação em ambiente limpo com requirements-validated.txt e os comandos obrigatórios, usando nomes novos para --out. Para testar clone limpo, clone o repositório no commit do manifesto, copie os três ZIPs e repita students.prepare. Não é necessário repetir simulações. Os pacotes incluem código e versões diretas, não Python nem wheels; outras plataformas podem variar.
-- Confira se as três perguntas de cada experimento são respondíveis apenas com as figuras e explicações fornecidas, sem cálculos ou leitura de CSV. A entrega é um texto de aproximadamente 100–150 palavras e uma figura escolhida, além das respostas breves.
+- Confira se a motivação, metodologia, métricas e figuras são compreensíveis sem cálculos ou leitura obrigatória de CSV. A entrega é uma discussão aberta em texto corrido acompanhada de figuras escolhidas, sem questionário, gabarito ou tamanho obrigatório.
 - Só depois envie os ZIPs privadamente. Os relatórios originais podem conter metadados do host; o E1 original inclui E2. Revise antes de compartilhar. Se houver problema com Python, usar os materiais pré-gerados é suficiente para a atividade principal.
 
 ## 4. Falhas comuns
