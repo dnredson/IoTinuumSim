@@ -4,6 +4,7 @@ No candidate optimization, ML fitting, or selection of levels by gains.
 All times are integer microseconds. Existing E1-E5 are unchanged.
 """
 import argparse
+import json
 from fractions import Fraction as F
 from math import ceil
 from pathlib import Path
