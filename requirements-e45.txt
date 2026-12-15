@@ -1,0 +1,2 @@
+# Optional E4/E5 dependency; existing students' requirements unchanged.
+simpy==4.1.1
